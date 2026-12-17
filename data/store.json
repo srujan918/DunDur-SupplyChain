@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "simulationActive": true,
-  "lastTickAt": "2026-12-17T08:11:12.065Z",
+  "lastTickAt": "2026-12-17T09:39:34.807Z",
   "shipments": [
     {
       "id": "SHP-1001",
@@ -13,18 +13,18 @@
       "carrier": "Delhivery Freight",
       "priority": "EXPEDITED",
       "distanceKm": 319,
-      "status": "DELAYED",
-      "progress": 100,
-      "checkpoint": "Chennai Branch Receiving",
-      "etaIso": "2026-12-17T10:45:11.847Z",
-      "dispatchedAt": "2026-12-17T04:14:40.611Z",
-      "updatedAt": "2026-12-17T07:45:11.847Z",
+      "status": "IN_TRANSIT",
+      "progress": 54,
+      "checkpoint": "Krishnagiri NH-48 Interchange",
+      "etaIso": "2026-12-17T11:41:51.807Z",
+      "dispatchedAt": "2026-12-17T06:09:34.807Z",
+      "updatedAt": "2026-12-17T09:37:34.807Z",
       "co2Kg": 138.7,
       "recycledPct": 65,
-      "currentLng": 80.2707,
-      "currentLat": 13.0827,
-      "bearing": 70.5,
-      "speedKmh": 20
+      "currentLng": 78.95358,
+      "currentLat": 12.83901,
+      "bearing": 66,
+      "speedKmh": 72
     },
     {
       "id": "SHP-1002",
@@ -36,18 +36,18 @@
       "carrier": "Rivigo Linehaul",
       "priority": "STANDARD",
       "distanceKm": 512,
-      "status": "DELIVERED",
-      "progress": 100,
-      "checkpoint": "Hyderabad Branch Dock",
-      "etaIso": "2026-12-17T07:45:10.651Z",
-      "dispatchedAt": "2026-12-17T04:39:40.611Z",
-      "updatedAt": "2026-12-17T07:45:10.651Z",
+      "status": "IN_TRANSIT",
+      "progress": 32,
+      "checkpoint": "Devanahalli NH-44 Toll",
+      "etaIso": "2026-12-17T15:05:58.807Z",
+      "dispatchedAt": "2026-12-17T06:34:34.807Z",
+      "updatedAt": "2026-12-17T09:35:34.807Z",
       "co2Kg": 148.4,
       "recycledPct": 100,
-      "currentLng": 78.4867,
-      "currentLat": 17.385,
-      "bearing": 27.8,
-      "speedKmh": 0
+      "currentLng": 77.62092,
+      "currentLat": 14.41827,
+      "bearing": 355.7,
+      "speedKmh": 64
     },
     {
       "id": "SHP-1003",
@@ -62,9 +62,9 @@
       "status": "DELIVERED",
       "progress": 100,
       "checkpoint": "Mysuru Branch Receiving",
-      "etaIso": "2026-12-17T07:09:40.611Z",
-      "dispatchedAt": "2026-12-17T03:44:40.611Z",
-      "updatedAt": "2026-12-17T07:09:40.611Z",
+      "etaIso": "2026-12-17T09:04:34.807Z",
+      "dispatchedAt": "2026-12-17T05:39:34.807Z",
+      "updatedAt": "2026-12-17T09:04:34.807Z",
       "co2Kg": 20.2,
       "recycledPct": 25,
       "currentLng": 76.6394,
@@ -85,9 +85,9 @@
       "status": "DELAYED",
       "progress": 48,
       "checkpoint": "Chitradurga Wind Corridor (NH-48 Diversion)",
-      "etaIso": "2026-12-17T19:53:30.792Z",
-      "dispatchedAt": "2026-12-17T00:44:40.611Z",
-      "updatedAt": "2026-12-17T07:16:40.611Z",
+      "etaIso": "2026-12-17T21:48:24.988Z",
+      "dispatchedAt": "2026-12-17T02:39:34.807Z",
+      "updatedAt": "2026-12-17T09:11:34.807Z",
       "co2Kg": 44.9,
       "recycledPct": 20,
       "currentLng": 76.43275,
@@ -108,9 +108,9 @@
       "status": "DELAYED",
       "progress": 61,
       "checkpoint": "Walayar / Palakkad Checkpost (Permit Hold)",
-      "etaIso": "2026-12-17T22:41:53.211Z",
-      "dispatchedAt": "2026-12-16T22:24:40.611Z",
-      "updatedAt": "2026-12-17T07:00:40.611Z",
+      "etaIso": "2026-12-18T00:36:47.407Z",
+      "dispatchedAt": "2026-12-17T00:19:34.807Z",
+      "updatedAt": "2026-12-17T08:55:34.807Z",
       "co2Kg": 355.3,
       "recycledPct": 65,
       "currentLng": 77.55576,
@@ -131,9 +131,9 @@
       "status": "MISSING",
       "progress": 58,
       "checkpoint": "Khandala / Lonavala Ghat (GPS Signal Lost)",
-      "etaIso": "2026-12-17T08:25:23.072Z",
-      "dispatchedAt": "2026-12-16T18:44:40.611Z",
-      "updatedAt": "2026-12-17T04:59:40.611Z",
+      "etaIso": "2026-12-17T10:20:17.268Z",
+      "dispatchedAt": "2026-12-16T20:39:34.807Z",
+      "updatedAt": "2026-12-17T06:54:34.807Z",
       "co2Kg": 27.4,
       "recycledPct": 20,
       "currentLng": 73.46449,
@@ -151,18 +151,18 @@
       "carrier": "Rivigo Linehaul",
       "priority": "STANDARD",
       "distanceKm": 18,
-      "status": "DELAYED",
-      "progress": 100,
-      "checkpoint": "Whitefield ITPL Branch",
-      "etaIso": "2026-12-17T10:54:26.361Z",
-      "dispatchedAt": "2026-12-17T07:34:40.611Z",
-      "updatedAt": "2026-12-17T07:54:26.361Z",
+      "status": "DISPATCHED",
+      "progress": 0,
+      "checkpoint": "Bengaluru DC City Dock",
+      "etaIso": "2026-12-17T09:56:59.968Z",
+      "dispatchedAt": "2026-12-17T09:29:34.807Z",
+      "updatedAt": "2026-12-17T09:29:34.807Z",
       "co2Kg": 6.5,
       "recycledPct": 100,
-      "currentLng": 77.7499,
-      "currentLat": 12.9698,
-      "bearing": 117.8,
-      "speedKmh": 20
+      "currentLng": 77.5946,
+      "currentLat": 12.9716,
+      "bearing": 89.6,
+      "speedKmh": 0
     },
     {
       "id": "SHP-1008",
@@ -177,9 +177,9 @@
       "status": "DELIVERED",
       "progress": 100,
       "checkpoint": "Chennai Branch Receiving",
-      "etaIso": "2026-12-17T07:22:40.611Z",
-      "dispatchedAt": "2026-12-17T05:14:40.611Z",
-      "updatedAt": "2026-12-17T07:22:40.611Z",
+      "etaIso": "2026-12-17T09:17:34.807Z",
+      "dispatchedAt": "2026-12-17T07:09:34.807Z",
+      "updatedAt": "2026-12-17T09:17:34.807Z",
       "co2Kg": 9.6,
       "recycledPct": 65,
       "currentLng": 80.2707,
@@ -190,207 +190,2465 @@
   ],
   "events": [
     {
-      "id": "EV-mxr9k249-29",
-      "ts": "2026-12-17T07:54:26.361Z",
-      "shipmentId": "SHP-1007",
-      "type": "DELAY",
-      "message": "Status changed DELIVERED to DELAYED by operator"
-    },
-    {
-      "id": "EV-mxr9a6y6-28",
-      "ts": "2026-12-17T07:46:46.062Z",
-      "shipmentId": "SHP-1007",
-      "type": "DELIVERED",
-      "message": "Delivered to Whitefield branch. 1,500 reams received"
-    },
-    {
-      "id": "EV-mxr989yl-27",
-      "ts": "2026-12-17T07:45:16.653Z",
-      "shipmentId": "SHP-1007",
-      "type": "CHECKPOINT",
-      "message": "Passed KR Puram Cable Bridge at 73% (62 km/h)"
-    },
-    {
-      "id": "EV-mxr98693-26",
-      "ts": "2026-12-17T07:45:11.847Z",
-      "shipmentId": "SHP-1001",
-      "type": "DELAY",
-      "message": "Status changed DELIVERED to DELAYED by operator"
-    },
-    {
-      "id": "EV-mxr985bv-25",
-      "ts": "2026-12-17T07:45:10.651Z",
-      "shipmentId": "SHP-1002",
-      "type": "DELIVERED",
-      "message": "Delivered to Hyderabad branch. 1,200 reams received"
-    },
-    {
-      "id": "EV-mxr980p8-24",
-      "ts": "2026-12-17T07:45:04.652Z",
-      "shipmentId": "SHP-1001",
-      "type": "DELIVERED",
-      "message": "Delivered to Chennai branch. 1,800 reams received"
-    },
-    {
-      "id": "EV-mxr97ydv-23",
-      "ts": "2026-12-17T07:45:01.651Z",
-      "shipmentId": "SHP-1002",
-      "type": "CHECKPOINT",
-      "message": "Passed Jadcherla Logistics Park at 80% (64 km/h)"
-    },
-    {
-      "id": "EV-mxr97w2k-22",
-      "ts": "2026-12-17T07:44:58.652Z",
-      "shipmentId": "SHP-1007",
-      "type": "CHECKPOINT",
-      "message": "Passed Domlur / Indiranagar Ring at 35% (62 km/h)"
-    },
-    {
-      "id": "EV-mxr97tr9-21",
-      "ts": "2026-12-17T07:44:55.653Z",
-      "shipmentId": "SHP-1002",
-      "type": "CHECKPOINT",
-      "message": "Passed Kurnool Tungabhadra Crossing at 66% (64 km/h)"
-    },
-    {
-      "id": "EV-mxr97tr9-20",
-      "ts": "2026-12-17T07:44:55.653Z",
-      "shipmentId": "SHP-1001",
-      "type": "CHECKPOINT",
-      "message": "Passed Sriperumbudur Freight Gate at 86% (72 km/h)"
-    },
-    {
-      "id": "EV-mxr97mtb-19",
-      "ts": "2026-12-17T07:44:46.655Z",
-      "shipmentId": "SHP-1002",
-      "type": "CHECKPOINT",
-      "message": "Passed Anantapur Highway Hub at 46% (64 km/h)"
-    },
-    {
-      "id": "EV-mxr97ki7-18",
-      "ts": "2026-12-17T07:44:43.663Z",
-      "shipmentId": "SHP-1007",
-      "type": "PICKUP",
-      "message": "Picked up by Rivigo Linehaul at Bengaluru DC (5%)"
-    },
-    {
-      "id": "EV-mxr97ki7-17",
-      "ts": "2026-12-17T07:44:43.663Z",
-      "shipmentId": "SHP-1001",
-      "type": "CHECKPOINT",
-      "message": "Passed Vellore Regional Cross-Dock at 62% (72 km/h)"
-    },
-    {
-      "id": "EV-mxr97i5f-16",
-      "ts": "2026-12-17T07:44:40.611Z",
+      "id": "EV-mxrdb9qv-16",
+      "ts": "2026-12-17T09:39:34.807Z",
       "shipmentId": null,
       "type": "SYSTEM",
       "message": "Indian corridor telemetry feed connected (8 loads)"
     },
     {
-      "id": "EV-mxr94xk3-2",
-      "ts": "2026-12-17T07:42:40.611Z",
+      "id": "EV-mxrd8p5j-2",
+      "ts": "2026-12-17T09:37:34.807Z",
       "shipmentId": "SHP-1001",
       "type": "CHECKPOINT",
-      "message": "Passed Krishnagiri NH-48 Interchange at 54% (72 km/h)"
+      "message": "Standard A4 Paper (1,800 reams) — Passed Krishnagiri NH-48 Interchange at 54% (72 KM/H)"
     },
     {
-      "id": "EV-mxr92cyr-4",
-      "ts": "2026-12-17T07:40:40.611Z",
+      "id": "EV-mxrd64k7-4",
+      "ts": "2026-12-17T09:35:34.807Z",
       "shipmentId": "SHP-1002",
       "type": "CHECKPOINT",
-      "message": "Passed Devanahalli NH-44 Toll at 32% (64 km/h)"
+      "message": "Recycled A4 Paper (1,200 reams) — Passed Devanahalli NH-44 Toll at 32% (64 KM/H)"
     },
     {
-      "id": "EV-mxr8un6r-13",
-      "ts": "2026-12-17T07:34:40.611Z",
+      "id": "EV-mxrcyes7-13",
+      "ts": "2026-12-17T09:29:34.807Z",
       "shipmentId": "SHP-1007",
       "type": "DISPATCHED",
-      "message": "1,500 reams DM-RCY-A4 dispatched from Bengaluru DC to Whitefield"
+      "message": "Recycled A4 Paper (1,500 reams) — Dispatched from Bengaluru Hub to Whitefield Branch"
     },
     {
-      "id": "EV-mxr8f7mr-15",
-      "ts": "2026-12-17T07:22:40.611Z",
+      "id": "EV-mxrciz87-15",
+      "ts": "2026-12-17T09:17:34.807Z",
       "shipmentId": "SHP-1008",
       "type": "DELIVERED",
-      "message": "Signed POD received at Chennai branch"
+      "message": "Executive A4 Paper (1,100 reams) — Signed POD received at Chennai Branch"
     },
     {
-      "id": "EV-mxr87hur-8",
-      "ts": "2026-12-17T07:16:40.611Z",
+      "id": "EV-mxrcb9g7-8",
+      "ts": "2026-12-17T09:11:34.807Z",
       "shipmentId": "SHP-1004",
       "type": "DELAY",
-      "message": "Carrier TCI Express reported delay near Chitradurga Wind Corridor (NH-48 Diversion)"
+      "message": "Heavy A3 Paper (480 reams) — Carrier TCI Express reported delay near Chitradurga Wind Corridor (NH-48 Diversion)"
     },
     {
-      "id": "EV-mxr7yhs3-6",
-      "ts": "2026-12-17T07:09:40.611Z",
+      "id": "EV-mxrc29dj-6",
+      "ts": "2026-12-17T09:04:34.807Z",
       "shipmentId": "SHP-1003",
       "type": "DELIVERED",
-      "message": "Signed POD received at Mysuru branch"
+      "message": "Executive A4 Paper (650 reams) — Signed POD received at Mysuru Branch"
     },
     {
-      "id": "EV-mxr7mx43-10",
-      "ts": "2026-12-17T07:00:40.611Z",
+      "id": "EV-mxrbqopj-10",
+      "ts": "2026-12-17T08:55:34.807Z",
       "shipmentId": "SHP-1005",
       "type": "DELAY",
-      "message": "Carrier Delhivery Freight reported delay near Walayar / Palakkad Checkpost (Permit Hold)"
+      "message": "Standard A4 Paper (2,400 reams) — Carrier Delhivery Freight reported delay near Walayar / Palakkad Checkpost (Permit Hold)"
     },
     {
-      "id": "EV-mxr3ulpf-14",
-      "ts": "2026-12-17T05:14:40.611Z",
+      "id": "EV-mxr7ydav-14",
+      "ts": "2026-12-17T07:09:34.807Z",
       "shipmentId": "SHP-1008",
       "type": "DISPATCHED",
-      "message": "1,100 reams DM-80GSM-A4 dispatched from Chennai Depot to Chennai"
+      "message": "Executive A4 Paper (1,100 reams) — Dispatched from Chennai Hub to Chennai Branch"
     },
     {
-      "id": "EV-mxr3bb9f-12",
-      "ts": "2026-12-17T04:59:40.611Z",
+      "id": "EV-mxr7f2uv-12",
+      "ts": "2026-12-17T06:54:34.807Z",
       "shipmentId": "SHP-1006",
       "type": "MISSING",
-      "message": "No telemetry ping since Khandala / Lonavala Ghat (GPS Signal Lost). Flagged missing"
+      "message": "Legal Bond Paper (900 reams) — No telemetry ping since Khandala / Lonavala Ghat (GPS Signal Lost). Flagged Missing"
     },
     {
-      "id": "EV-mxr2llc3-3",
-      "ts": "2026-12-17T04:39:40.611Z",
+      "id": "EV-mxr6pcxj-3",
+      "ts": "2026-12-17T06:34:34.807Z",
       "shipmentId": "SHP-1002",
       "type": "DISPATCHED",
-      "message": "1,200 reams DM-RCY-A4 dispatched from Bengaluru DC to Hyderabad"
+      "message": "Recycled A4 Paper (1,200 reams) — Dispatched from Bengaluru Hub to Hyderabad Branch"
     },
     {
-      "id": "EV-mxr1pfxf-1",
-      "ts": "2026-12-17T04:14:40.611Z",
+      "id": "EV-mxr5t7iv-1",
+      "ts": "2026-12-17T06:09:34.807Z",
       "shipmentId": "SHP-1001",
       "type": "DISPATCHED",
-      "message": "1,800 reams DM-75GSM-A4 dispatched from Bengaluru DC to Chennai"
+      "message": "Standard A4 Paper (1,800 reams) — Dispatched from Bengaluru Hub to Chennai Branch"
     },
     {
-      "id": "EV-mxr0mv1f-5",
-      "ts": "2026-12-17T03:44:40.611Z",
+      "id": "EV-mxr4qmmv-5",
+      "ts": "2026-12-17T05:39:34.807Z",
       "shipmentId": "SHP-1003",
       "type": "DISPATCHED",
-      "message": "650 reams DM-80GSM-A4 dispatched from Bengaluru DC to Mysuru"
+      "message": "Executive A4 Paper (650 reams) — Dispatched from Bengaluru Hub to Mysuru Branch"
     },
     {
-      "id": "EV-mxqu7dpf-7",
-      "ts": "2026-12-17T00:44:40.611Z",
+      "id": "EV-mxqyb5av-7",
+      "ts": "2026-12-17T02:39:34.807Z",
       "shipmentId": "SHP-1004",
       "type": "DISPATCHED",
-      "message": "480 reams DM-120GSM-A3 dispatched from Bengaluru DC to Hubballi"
+      "message": "Heavy A3 Paper (480 reams) — Dispatched from Bengaluru Hub to Hubballi Branch"
     },
     {
-      "id": "EV-mxqp7c83-9",
-      "ts": "2026-12-16T22:24:40.611Z",
+      "id": "EV-mxqtb3tj-9",
+      "ts": "2026-12-17T00:19:34.807Z",
       "shipmentId": "SHP-1005",
       "type": "DISPATCHED",
-      "message": "2,400 reams DM-75GSM-A4 dispatched from Chennai Depot to Kochi"
+      "message": "Standard A4 Paper (2,400 reams) — Dispatched from Chennai Hub to Kochi Branch"
     },
     {
-      "id": "EV-mxqhcf1f-11",
-      "ts": "2026-12-16T18:44:40.611Z",
+      "id": "EV-mxqlg6mv-11",
+      "ts": "2026-12-16T20:39:34.807Z",
       "shipmentId": "SHP-1006",
       "type": "DISPATCHED",
-      "message": "900 reams DM-90GSM-LGL dispatched from Mumbai DC to Pune"
+      "message": "Legal Bond Paper (900 reams) — Dispatched from Mumbai Hub to Pune Branch"
     }
-  ]
+  ],
+  "inventory": [
+    {
+      "id": "INV-001",
+      "hubId": "BR-PUN",
+      "hubName": "Pune Branch",
+      "sku": "DM-90GSM-LGL",
+      "productName": "Legal Bond Paper",
+      "isRecycled": false,
+      "onHandReams": 280,
+      "maxCapacityReams": 3000,
+      "reorderLeadTimeDays": 3,
+      "defaultSupplierId": "SUP-BILT",
+      "supplierName": "BILT Graphic Paper",
+      "unitCostInr": 390,
+      "updatedAt": "2026-12-17T08:00:00.000Z"
+    },
+    {
+      "id": "INV-002",
+      "hubId": "BR-COK",
+      "hubName": "Kochi Branch",
+      "sku": "DM-75GSM-A4",
+      "productName": "Standard A4 Paper",
+      "isRecycled": false,
+      "onHandReams": 620,
+      "maxCapacityReams": 5000,
+      "reorderLeadTimeDays": 4,
+      "defaultSupplierId": "SUP-TNPL",
+      "supplierName": "TNPL Karur Mill",
+      "unitCostInr": 255,
+      "updatedAt": "2026-12-17T08:00:00.000Z"
+    },
+    {
+      "id": "INV-003",
+      "hubId": "BR-HBL",
+      "hubName": "Hubballi Branch",
+      "sku": "DM-120GSM-A3",
+      "productName": "Heavy A3 Paper",
+      "isRecycled": false,
+      "onHandReams": 540,
+      "maxCapacityReams": 2500,
+      "reorderLeadTimeDays": 3,
+      "defaultSupplierId": "SUP-BILT",
+      "supplierName": "BILT Graphic Paper",
+      "unitCostInr": 465,
+      "updatedAt": "2026-12-17T08:00:00.000Z"
+    },
+    {
+      "id": "INV-004",
+      "hubId": "BR-WFD",
+      "hubName": "Whitefield Branch",
+      "sku": "DM-RCY-A4",
+      "productName": "Recycled A4 Paper",
+      "isRecycled": true,
+      "onHandReams": 980,
+      "maxCapacityReams": 4000,
+      "reorderLeadTimeDays": 2,
+      "defaultSupplierId": "SUP-GVR",
+      "supplierName": "Deccan Recycled Fiber",
+      "unitCostInr": 295,
+      "updatedAt": "2026-12-17T08:00:00.000Z"
+    },
+    {
+      "id": "INV-005",
+      "hubId": "BR-HYD",
+      "hubName": "Hyderabad Branch",
+      "sku": "DM-RCY-A4",
+      "productName": "Recycled A4 Paper",
+      "isRecycled": true,
+      "onHandReams": 1350,
+      "maxCapacityReams": 4500,
+      "reorderLeadTimeDays": 3,
+      "defaultSupplierId": "SUP-GVR",
+      "supplierName": "Deccan Recycled Fiber",
+      "unitCostInr": 295,
+      "updatedAt": "2026-12-17T08:00:00.000Z"
+    },
+    {
+      "id": "INV-006",
+      "hubId": "BR-CHN",
+      "hubName": "Chennai Branch",
+      "sku": "DM-75GSM-A4",
+      "productName": "Standard A4 Paper",
+      "isRecycled": false,
+      "onHandReams": 3400,
+      "maxCapacityReams": 6000,
+      "reorderLeadTimeDays": 2,
+      "defaultSupplierId": "SUP-TNPL",
+      "supplierName": "TNPL Karur Mill",
+      "unitCostInr": 250,
+      "updatedAt": "2026-12-17T08:00:00.000Z"
+    },
+    {
+      "id": "INV-007",
+      "hubId": "BR-MYS",
+      "hubName": "Mysuru Branch",
+      "sku": "DM-80GSM-A4",
+      "productName": "Executive A4 Paper",
+      "isRecycled": false,
+      "onHandReams": 2100,
+      "maxCapacityReams": 3500,
+      "reorderLeadTimeDays": 2,
+      "defaultSupplierId": "SUP-WCP",
+      "supplierName": "West Coast Paper",
+      "unitCostInr": 310,
+      "updatedAt": "2026-12-17T08:00:00.000Z"
+    },
+    {
+      "id": "INV-008",
+      "hubId": "WH-BLR",
+      "hubName": "Bengaluru Hub",
+      "sku": "DM-75GSM-A4",
+      "productName": "Standard A4 Paper",
+      "isRecycled": false,
+      "onHandReams": 9200,
+      "maxCapacityReams": 12000,
+      "reorderLeadTimeDays": 2,
+      "defaultSupplierId": "SUP-TNPL",
+      "supplierName": "TNPL Karur Mill",
+      "unitCostInr": 245,
+      "updatedAt": "2026-12-17T08:00:00.000Z"
+    },
+    {
+      "id": "INV-009",
+      "hubId": "WH-BLR",
+      "hubName": "Bengaluru Hub",
+      "sku": "DM-RCY-A4",
+      "productName": "Recycled A4 Paper",
+      "isRecycled": true,
+      "onHandReams": 7400,
+      "maxCapacityReams": 10000,
+      "reorderLeadTimeDays": 2,
+      "defaultSupplierId": "SUP-GVR",
+      "supplierName": "Deccan Recycled Fiber",
+      "unitCostInr": 285,
+      "updatedAt": "2026-12-17T08:00:00.000Z"
+    },
+    {
+      "id": "INV-010",
+      "hubId": "WH-BLR",
+      "hubName": "Bengaluru Hub",
+      "sku": "DM-120GSM-A3",
+      "productName": "Heavy A3 Paper",
+      "isRecycled": false,
+      "onHandReams": 4800,
+      "maxCapacityReams": 6500,
+      "reorderLeadTimeDays": 3,
+      "defaultSupplierId": "SUP-BILT",
+      "supplierName": "BILT Graphic Paper",
+      "unitCostInr": 455,
+      "updatedAt": "2026-12-17T08:00:00.000Z"
+    },
+    {
+      "id": "INV-011",
+      "hubId": "WH-CHN",
+      "hubName": "Chennai Hub",
+      "sku": "DM-80GSM-A4",
+      "productName": "Executive A4 Paper",
+      "isRecycled": false,
+      "onHandReams": 6800,
+      "maxCapacityReams": 9000,
+      "reorderLeadTimeDays": 2,
+      "defaultSupplierId": "SUP-TNPL",
+      "supplierName": "TNPL Karur Mill",
+      "unitCostInr": 305,
+      "updatedAt": "2026-12-17T08:00:00.000Z"
+    },
+    {
+      "id": "INV-012",
+      "hubId": "WH-MUM",
+      "hubName": "Mumbai Hub",
+      "sku": "DM-90GSM-LGL",
+      "productName": "Legal Bond Paper",
+      "isRecycled": false,
+      "onHandReams": 6200,
+      "maxCapacityReams": 8500,
+      "reorderLeadTimeDays": 3,
+      "defaultSupplierId": "SUP-BILT",
+      "supplierName": "BILT Graphic Paper",
+      "unitCostInr": 380,
+      "updatedAt": "2026-12-17T08:00:00.000Z"
+    }
+  ],
+  "demandHistory": [
+    {
+      "date": "2026-11-18",
+      "hubId": "BR-PUN",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 189
+    },
+    {
+      "date": "2026-11-19",
+      "hubId": "BR-PUN",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 194
+    },
+    {
+      "date": "2026-11-20",
+      "hubId": "BR-PUN",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 176
+    },
+    {
+      "date": "2026-11-21",
+      "hubId": "BR-PUN",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 126
+    },
+    {
+      "date": "2026-11-22",
+      "hubId": "BR-PUN",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 95
+    },
+    {
+      "date": "2026-11-23",
+      "hubId": "BR-PUN",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 198
+    },
+    {
+      "date": "2026-11-24",
+      "hubId": "BR-PUN",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 179
+    },
+    {
+      "date": "2026-11-25",
+      "hubId": "BR-PUN",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 173
+    },
+    {
+      "date": "2026-11-26",
+      "hubId": "BR-PUN",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 202
+    },
+    {
+      "date": "2026-11-27",
+      "hubId": "BR-PUN",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 183
+    },
+    {
+      "date": "2026-11-28",
+      "hubId": "BR-PUN",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 135
+    },
+    {
+      "date": "2026-11-29",
+      "hubId": "BR-PUN",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 94
+    },
+    {
+      "date": "2026-11-30",
+      "hubId": "BR-PUN",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 210
+    },
+    {
+      "date": "2026-12-01",
+      "hubId": "BR-PUN",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 174
+    },
+    {
+      "date": "2026-12-02",
+      "hubId": "BR-PUN",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 185
+    },
+    {
+      "date": "2026-12-03",
+      "hubId": "BR-PUN",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 206
+    },
+    {
+      "date": "2026-12-04",
+      "hubId": "BR-PUN",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 170
+    },
+    {
+      "date": "2026-12-05",
+      "hubId": "BR-PUN",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 132
+    },
+    {
+      "date": "2026-12-06",
+      "hubId": "BR-PUN",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 90
+    },
+    {
+      "date": "2026-12-07",
+      "hubId": "BR-PUN",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 202
+    },
+    {
+      "date": "2026-12-08",
+      "hubId": "BR-PUN",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 194
+    },
+    {
+      "date": "2026-12-09",
+      "hubId": "BR-PUN",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 187
+    },
+    {
+      "date": "2026-12-10",
+      "hubId": "BR-PUN",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 190
+    },
+    {
+      "date": "2026-12-11",
+      "hubId": "BR-PUN",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 203
+    },
+    {
+      "date": "2026-12-12",
+      "hubId": "BR-PUN",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 144
+    },
+    {
+      "date": "2026-12-13",
+      "hubId": "BR-PUN",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 93
+    },
+    {
+      "date": "2026-12-14",
+      "hubId": "BR-PUN",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 190
+    },
+    {
+      "date": "2026-12-15",
+      "hubId": "BR-PUN",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 203
+    },
+    {
+      "date": "2026-12-16",
+      "hubId": "BR-PUN",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 194
+    },
+    {
+      "date": "2026-12-17",
+      "hubId": "BR-PUN",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 200
+    },
+    {
+      "date": "2026-11-18",
+      "hubId": "BR-COK",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 242
+    },
+    {
+      "date": "2026-11-19",
+      "hubId": "BR-COK",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 229
+    },
+    {
+      "date": "2026-11-20",
+      "hubId": "BR-COK",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 226
+    },
+    {
+      "date": "2026-11-21",
+      "hubId": "BR-COK",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 177
+    },
+    {
+      "date": "2026-11-22",
+      "hubId": "BR-COK",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 123
+    },
+    {
+      "date": "2026-11-23",
+      "hubId": "BR-COK",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 236
+    },
+    {
+      "date": "2026-11-24",
+      "hubId": "BR-COK",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 233
+    },
+    {
+      "date": "2026-11-25",
+      "hubId": "BR-COK",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 245
+    },
+    {
+      "date": "2026-11-26",
+      "hubId": "BR-COK",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 274
+    },
+    {
+      "date": "2026-11-27",
+      "hubId": "BR-COK",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 227
+    },
+    {
+      "date": "2026-11-28",
+      "hubId": "BR-COK",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 183
+    },
+    {
+      "date": "2026-11-29",
+      "hubId": "BR-COK",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 118
+    },
+    {
+      "date": "2026-11-30",
+      "hubId": "BR-COK",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 290
+    },
+    {
+      "date": "2026-12-01",
+      "hubId": "BR-COK",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 264
+    },
+    {
+      "date": "2026-12-02",
+      "hubId": "BR-COK",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 259
+    },
+    {
+      "date": "2026-12-03",
+      "hubId": "BR-COK",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 267
+    },
+    {
+      "date": "2026-12-04",
+      "hubId": "BR-COK",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 240
+    },
+    {
+      "date": "2026-12-05",
+      "hubId": "BR-COK",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 205
+    },
+    {
+      "date": "2026-12-06",
+      "hubId": "BR-COK",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 129
+    },
+    {
+      "date": "2026-12-07",
+      "hubId": "BR-COK",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 268
+    },
+    {
+      "date": "2026-12-08",
+      "hubId": "BR-COK",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 259
+    },
+    {
+      "date": "2026-12-09",
+      "hubId": "BR-COK",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 272
+    },
+    {
+      "date": "2026-12-10",
+      "hubId": "BR-COK",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 305
+    },
+    {
+      "date": "2026-12-11",
+      "hubId": "BR-COK",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 299
+    },
+    {
+      "date": "2026-12-12",
+      "hubId": "BR-COK",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 197
+    },
+    {
+      "date": "2026-12-13",
+      "hubId": "BR-COK",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 138
+    },
+    {
+      "date": "2026-12-14",
+      "hubId": "BR-COK",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 312
+    },
+    {
+      "date": "2026-12-15",
+      "hubId": "BR-COK",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 306
+    },
+    {
+      "date": "2026-12-16",
+      "hubId": "BR-COK",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 283
+    },
+    {
+      "date": "2026-12-17",
+      "hubId": "BR-COK",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 316
+    },
+    {
+      "date": "2026-11-18",
+      "hubId": "BR-HBL",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 125
+    },
+    {
+      "date": "2026-11-19",
+      "hubId": "BR-HBL",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 128
+    },
+    {
+      "date": "2026-11-20",
+      "hubId": "BR-HBL",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 136
+    },
+    {
+      "date": "2026-11-21",
+      "hubId": "BR-HBL",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 97
+    },
+    {
+      "date": "2026-11-22",
+      "hubId": "BR-HBL",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 63
+    },
+    {
+      "date": "2026-11-23",
+      "hubId": "BR-HBL",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 131
+    },
+    {
+      "date": "2026-11-24",
+      "hubId": "BR-HBL",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 117
+    },
+    {
+      "date": "2026-11-25",
+      "hubId": "BR-HBL",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 134
+    },
+    {
+      "date": "2026-11-26",
+      "hubId": "BR-HBL",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 140
+    },
+    {
+      "date": "2026-11-27",
+      "hubId": "BR-HBL",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 126
+    },
+    {
+      "date": "2026-11-28",
+      "hubId": "BR-HBL",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 93
+    },
+    {
+      "date": "2026-11-29",
+      "hubId": "BR-HBL",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 65
+    },
+    {
+      "date": "2026-11-30",
+      "hubId": "BR-HBL",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 147
+    },
+    {
+      "date": "2026-12-01",
+      "hubId": "BR-HBL",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 121
+    },
+    {
+      "date": "2026-12-02",
+      "hubId": "BR-HBL",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 128
+    },
+    {
+      "date": "2026-12-03",
+      "hubId": "BR-HBL",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 143
+    },
+    {
+      "date": "2026-12-04",
+      "hubId": "BR-HBL",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 141
+    },
+    {
+      "date": "2026-12-05",
+      "hubId": "BR-HBL",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 92
+    },
+    {
+      "date": "2026-12-06",
+      "hubId": "BR-HBL",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 62
+    },
+    {
+      "date": "2026-12-07",
+      "hubId": "BR-HBL",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 141
+    },
+    {
+      "date": "2026-12-08",
+      "hubId": "BR-HBL",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 139
+    },
+    {
+      "date": "2026-12-09",
+      "hubId": "BR-HBL",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 134
+    },
+    {
+      "date": "2026-12-10",
+      "hubId": "BR-HBL",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 138
+    },
+    {
+      "date": "2026-12-11",
+      "hubId": "BR-HBL",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 124
+    },
+    {
+      "date": "2026-12-12",
+      "hubId": "BR-HBL",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 106
+    },
+    {
+      "date": "2026-12-13",
+      "hubId": "BR-HBL",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 68
+    },
+    {
+      "date": "2026-12-14",
+      "hubId": "BR-HBL",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 141
+    },
+    {
+      "date": "2026-12-15",
+      "hubId": "BR-HBL",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 127
+    },
+    {
+      "date": "2026-12-16",
+      "hubId": "BR-HBL",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 146
+    },
+    {
+      "date": "2026-12-17",
+      "hubId": "BR-HBL",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 150
+    },
+    {
+      "date": "2026-11-18",
+      "hubId": "BR-WFD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 178
+    },
+    {
+      "date": "2026-11-19",
+      "hubId": "BR-WFD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 201
+    },
+    {
+      "date": "2026-11-20",
+      "hubId": "BR-WFD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 200
+    },
+    {
+      "date": "2026-11-21",
+      "hubId": "BR-WFD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 157
+    },
+    {
+      "date": "2026-11-22",
+      "hubId": "BR-WFD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 94
+    },
+    {
+      "date": "2026-11-23",
+      "hubId": "BR-WFD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 213
+    },
+    {
+      "date": "2026-11-24",
+      "hubId": "BR-WFD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 213
+    },
+    {
+      "date": "2026-11-25",
+      "hubId": "BR-WFD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 224
+    },
+    {
+      "date": "2026-11-26",
+      "hubId": "BR-WFD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 206
+    },
+    {
+      "date": "2026-11-27",
+      "hubId": "BR-WFD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 204
+    },
+    {
+      "date": "2026-11-28",
+      "hubId": "BR-WFD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 148
+    },
+    {
+      "date": "2026-11-29",
+      "hubId": "BR-WFD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 114
+    },
+    {
+      "date": "2026-11-30",
+      "hubId": "BR-WFD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 239
+    },
+    {
+      "date": "2026-12-01",
+      "hubId": "BR-WFD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 218
+    },
+    {
+      "date": "2026-12-02",
+      "hubId": "BR-WFD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 211
+    },
+    {
+      "date": "2026-12-03",
+      "hubId": "BR-WFD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 259
+    },
+    {
+      "date": "2026-12-04",
+      "hubId": "BR-WFD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 236
+    },
+    {
+      "date": "2026-12-05",
+      "hubId": "BR-WFD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 171
+    },
+    {
+      "date": "2026-12-06",
+      "hubId": "BR-WFD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 125
+    },
+    {
+      "date": "2026-12-07",
+      "hubId": "BR-WFD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 263
+    },
+    {
+      "date": "2026-12-08",
+      "hubId": "BR-WFD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 225
+    },
+    {
+      "date": "2026-12-09",
+      "hubId": "BR-WFD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 237
+    },
+    {
+      "date": "2026-12-10",
+      "hubId": "BR-WFD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 269
+    },
+    {
+      "date": "2026-12-11",
+      "hubId": "BR-WFD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 264
+    },
+    {
+      "date": "2026-12-12",
+      "hubId": "BR-WFD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 176
+    },
+    {
+      "date": "2026-12-13",
+      "hubId": "BR-WFD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 124
+    },
+    {
+      "date": "2026-12-14",
+      "hubId": "BR-WFD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 282
+    },
+    {
+      "date": "2026-12-15",
+      "hubId": "BR-WFD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 277
+    },
+    {
+      "date": "2026-12-16",
+      "hubId": "BR-WFD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 249
+    },
+    {
+      "date": "2026-12-17",
+      "hubId": "BR-WFD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 279
+    },
+    {
+      "date": "2026-11-18",
+      "hubId": "BR-HYD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 233
+    },
+    {
+      "date": "2026-11-19",
+      "hubId": "BR-HYD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 241
+    },
+    {
+      "date": "2026-11-20",
+      "hubId": "BR-HYD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 219
+    },
+    {
+      "date": "2026-11-21",
+      "hubId": "BR-HYD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 187
+    },
+    {
+      "date": "2026-11-22",
+      "hubId": "BR-HYD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 119
+    },
+    {
+      "date": "2026-11-23",
+      "hubId": "BR-HYD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 249
+    },
+    {
+      "date": "2026-11-24",
+      "hubId": "BR-HYD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 226
+    },
+    {
+      "date": "2026-11-25",
+      "hubId": "BR-HYD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 261
+    },
+    {
+      "date": "2026-11-26",
+      "hubId": "BR-HYD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 276
+    },
+    {
+      "date": "2026-11-27",
+      "hubId": "BR-HYD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 251
+    },
+    {
+      "date": "2026-11-28",
+      "hubId": "BR-HYD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 179
+    },
+    {
+      "date": "2026-11-29",
+      "hubId": "BR-HYD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 126
+    },
+    {
+      "date": "2026-11-30",
+      "hubId": "BR-HYD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 284
+    },
+    {
+      "date": "2026-12-01",
+      "hubId": "BR-HYD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 280
+    },
+    {
+      "date": "2026-12-02",
+      "hubId": "BR-HYD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 248
+    },
+    {
+      "date": "2026-12-03",
+      "hubId": "BR-HYD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 278
+    },
+    {
+      "date": "2026-12-04",
+      "hubId": "BR-HYD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 274
+    },
+    {
+      "date": "2026-12-05",
+      "hubId": "BR-HYD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 214
+    },
+    {
+      "date": "2026-12-06",
+      "hubId": "BR-HYD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 126
+    },
+    {
+      "date": "2026-12-07",
+      "hubId": "BR-HYD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 286
+    },
+    {
+      "date": "2026-12-08",
+      "hubId": "BR-HYD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 302
+    },
+    {
+      "date": "2026-12-09",
+      "hubId": "BR-HYD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 293
+    },
+    {
+      "date": "2026-12-10",
+      "hubId": "BR-HYD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 300
+    },
+    {
+      "date": "2026-12-11",
+      "hubId": "BR-HYD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 272
+    },
+    {
+      "date": "2026-12-12",
+      "hubId": "BR-HYD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 235
+    },
+    {
+      "date": "2026-12-13",
+      "hubId": "BR-HYD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 152
+    },
+    {
+      "date": "2026-12-14",
+      "hubId": "BR-HYD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 314
+    },
+    {
+      "date": "2026-12-15",
+      "hubId": "BR-HYD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 285
+    },
+    {
+      "date": "2026-12-16",
+      "hubId": "BR-HYD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 278
+    },
+    {
+      "date": "2026-12-17",
+      "hubId": "BR-HYD",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 342
+    },
+    {
+      "date": "2026-11-18",
+      "hubId": "BR-CHN",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 217
+    },
+    {
+      "date": "2026-11-19",
+      "hubId": "BR-CHN",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 242
+    },
+    {
+      "date": "2026-11-20",
+      "hubId": "BR-CHN",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 236
+    },
+    {
+      "date": "2026-11-21",
+      "hubId": "BR-CHN",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 182
+    },
+    {
+      "date": "2026-11-22",
+      "hubId": "BR-CHN",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 109
+    },
+    {
+      "date": "2026-11-23",
+      "hubId": "BR-CHN",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 246
+    },
+    {
+      "date": "2026-11-24",
+      "hubId": "BR-CHN",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 240
+    },
+    {
+      "date": "2026-11-25",
+      "hubId": "BR-CHN",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 210
+    },
+    {
+      "date": "2026-11-26",
+      "hubId": "BR-CHN",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 230
+    },
+    {
+      "date": "2026-11-27",
+      "hubId": "BR-CHN",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 225
+    },
+    {
+      "date": "2026-11-28",
+      "hubId": "BR-CHN",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 182
+    },
+    {
+      "date": "2026-11-29",
+      "hubId": "BR-CHN",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 117
+    },
+    {
+      "date": "2026-11-30",
+      "hubId": "BR-CHN",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 241
+    },
+    {
+      "date": "2026-12-01",
+      "hubId": "BR-CHN",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 217
+    },
+    {
+      "date": "2026-12-02",
+      "hubId": "BR-CHN",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 245
+    },
+    {
+      "date": "2026-12-03",
+      "hubId": "BR-CHN",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 252
+    },
+    {
+      "date": "2026-12-04",
+      "hubId": "BR-CHN",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 225
+    },
+    {
+      "date": "2026-12-05",
+      "hubId": "BR-CHN",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 160
+    },
+    {
+      "date": "2026-12-06",
+      "hubId": "BR-CHN",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 121
+    },
+    {
+      "date": "2026-12-07",
+      "hubId": "BR-CHN",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 250
+    },
+    {
+      "date": "2026-12-08",
+      "hubId": "BR-CHN",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 240
+    },
+    {
+      "date": "2026-12-09",
+      "hubId": "BR-CHN",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 249
+    },
+    {
+      "date": "2026-12-10",
+      "hubId": "BR-CHN",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 234
+    },
+    {
+      "date": "2026-12-11",
+      "hubId": "BR-CHN",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 229
+    },
+    {
+      "date": "2026-12-12",
+      "hubId": "BR-CHN",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 181
+    },
+    {
+      "date": "2026-12-13",
+      "hubId": "BR-CHN",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 125
+    },
+    {
+      "date": "2026-12-14",
+      "hubId": "BR-CHN",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 238
+    },
+    {
+      "date": "2026-12-15",
+      "hubId": "BR-CHN",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 233
+    },
+    {
+      "date": "2026-12-16",
+      "hubId": "BR-CHN",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 238
+    },
+    {
+      "date": "2026-12-17",
+      "hubId": "BR-CHN",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 264
+    },
+    {
+      "date": "2026-11-18",
+      "hubId": "BR-MYS",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 114
+    },
+    {
+      "date": "2026-11-19",
+      "hubId": "BR-MYS",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 138
+    },
+    {
+      "date": "2026-11-20",
+      "hubId": "BR-MYS",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 124
+    },
+    {
+      "date": "2026-11-21",
+      "hubId": "BR-MYS",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 89
+    },
+    {
+      "date": "2026-11-22",
+      "hubId": "BR-MYS",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 56
+    },
+    {
+      "date": "2026-11-23",
+      "hubId": "BR-MYS",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 138
+    },
+    {
+      "date": "2026-11-24",
+      "hubId": "BR-MYS",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 124
+    },
+    {
+      "date": "2026-11-25",
+      "hubId": "BR-MYS",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 119
+    },
+    {
+      "date": "2026-11-26",
+      "hubId": "BR-MYS",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 121
+    },
+    {
+      "date": "2026-11-27",
+      "hubId": "BR-MYS",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 129
+    },
+    {
+      "date": "2026-11-28",
+      "hubId": "BR-MYS",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 83
+    },
+    {
+      "date": "2026-11-29",
+      "hubId": "BR-MYS",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 58
+    },
+    {
+      "date": "2026-11-30",
+      "hubId": "BR-MYS",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 131
+    },
+    {
+      "date": "2026-12-01",
+      "hubId": "BR-MYS",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 128
+    },
+    {
+      "date": "2026-12-02",
+      "hubId": "BR-MYS",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 111
+    },
+    {
+      "date": "2026-12-03",
+      "hubId": "BR-MYS",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 124
+    },
+    {
+      "date": "2026-12-04",
+      "hubId": "BR-MYS",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 122
+    },
+    {
+      "date": "2026-12-05",
+      "hubId": "BR-MYS",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 94
+    },
+    {
+      "date": "2026-12-06",
+      "hubId": "BR-MYS",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 65
+    },
+    {
+      "date": "2026-12-07",
+      "hubId": "BR-MYS",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 123
+    },
+    {
+      "date": "2026-12-08",
+      "hubId": "BR-MYS",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 119
+    },
+    {
+      "date": "2026-12-09",
+      "hubId": "BR-MYS",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 114
+    },
+    {
+      "date": "2026-12-10",
+      "hubId": "BR-MYS",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 139
+    },
+    {
+      "date": "2026-12-11",
+      "hubId": "BR-MYS",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 125
+    },
+    {
+      "date": "2026-12-12",
+      "hubId": "BR-MYS",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 88
+    },
+    {
+      "date": "2026-12-13",
+      "hubId": "BR-MYS",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 56
+    },
+    {
+      "date": "2026-12-14",
+      "hubId": "BR-MYS",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 138
+    },
+    {
+      "date": "2026-12-15",
+      "hubId": "BR-MYS",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 124
+    },
+    {
+      "date": "2026-12-16",
+      "hubId": "BR-MYS",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 122
+    },
+    {
+      "date": "2026-12-17",
+      "hubId": "BR-MYS",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 125
+    },
+    {
+      "date": "2026-11-18",
+      "hubId": "WH-BLR",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 409
+    },
+    {
+      "date": "2026-11-19",
+      "hubId": "WH-BLR",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 455
+    },
+    {
+      "date": "2026-11-20",
+      "hubId": "WH-BLR",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 449
+    },
+    {
+      "date": "2026-11-21",
+      "hubId": "WH-BLR",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 293
+    },
+    {
+      "date": "2026-11-22",
+      "hubId": "WH-BLR",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 202
+    },
+    {
+      "date": "2026-11-23",
+      "hubId": "WH-BLR",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 455
+    },
+    {
+      "date": "2026-11-24",
+      "hubId": "WH-BLR",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 448
+    },
+    {
+      "date": "2026-11-25",
+      "hubId": "WH-BLR",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 394
+    },
+    {
+      "date": "2026-11-26",
+      "hubId": "WH-BLR",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 453
+    },
+    {
+      "date": "2026-11-27",
+      "hubId": "WH-BLR",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 443
+    },
+    {
+      "date": "2026-11-28",
+      "hubId": "WH-BLR",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 304
+    },
+    {
+      "date": "2026-11-29",
+      "hubId": "WH-BLR",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 195
+    },
+    {
+      "date": "2026-11-30",
+      "hubId": "WH-BLR",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 480
+    },
+    {
+      "date": "2026-12-01",
+      "hubId": "WH-BLR",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 433
+    },
+    {
+      "date": "2026-12-02",
+      "hubId": "WH-BLR",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 409
+    },
+    {
+      "date": "2026-12-03",
+      "hubId": "WH-BLR",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 496
+    },
+    {
+      "date": "2026-12-04",
+      "hubId": "WH-BLR",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 449
+    },
+    {
+      "date": "2026-12-05",
+      "hubId": "WH-BLR",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 321
+    },
+    {
+      "date": "2026-12-06",
+      "hubId": "WH-BLR",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 202
+    },
+    {
+      "date": "2026-12-07",
+      "hubId": "WH-BLR",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 496
+    },
+    {
+      "date": "2026-12-08",
+      "hubId": "WH-BLR",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 422
+    },
+    {
+      "date": "2026-12-09",
+      "hubId": "WH-BLR",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 441
+    },
+    {
+      "date": "2026-12-10",
+      "hubId": "WH-BLR",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 494
+    },
+    {
+      "date": "2026-12-11",
+      "hubId": "WH-BLR",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 407
+    },
+    {
+      "date": "2026-12-12",
+      "hubId": "WH-BLR",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 313
+    },
+    {
+      "date": "2026-12-13",
+      "hubId": "WH-BLR",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 218
+    },
+    {
+      "date": "2026-12-14",
+      "hubId": "WH-BLR",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 494
+    },
+    {
+      "date": "2026-12-15",
+      "hubId": "WH-BLR",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 406
+    },
+    {
+      "date": "2026-12-16",
+      "hubId": "WH-BLR",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 438
+    },
+    {
+      "date": "2026-12-17",
+      "hubId": "WH-BLR",
+      "sku": "DM-75GSM-A4",
+      "consumedReams": 487
+    },
+    {
+      "date": "2026-11-18",
+      "hubId": "WH-BLR",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 280
+    },
+    {
+      "date": "2026-11-19",
+      "hubId": "WH-BLR",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 288
+    },
+    {
+      "date": "2026-11-20",
+      "hubId": "WH-BLR",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 310
+    },
+    {
+      "date": "2026-11-21",
+      "hubId": "WH-BLR",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 223
+    },
+    {
+      "date": "2026-11-22",
+      "hubId": "WH-BLR",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 144
+    },
+    {
+      "date": "2026-11-23",
+      "hubId": "WH-BLR",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 299
+    },
+    {
+      "date": "2026-11-24",
+      "hubId": "WH-BLR",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 322
+    },
+    {
+      "date": "2026-11-25",
+      "hubId": "WH-BLR",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 311
+    },
+    {
+      "date": "2026-11-26",
+      "hubId": "WH-BLR",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 321
+    },
+    {
+      "date": "2026-11-27",
+      "hubId": "WH-BLR",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 291
+    },
+    {
+      "date": "2026-11-28",
+      "hubId": "WH-BLR",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 245
+    },
+    {
+      "date": "2026-11-29",
+      "hubId": "WH-BLR",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 144
+    },
+    {
+      "date": "2026-11-30",
+      "hubId": "WH-BLR",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 326
+    },
+    {
+      "date": "2026-12-01",
+      "hubId": "WH-BLR",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 320
+    },
+    {
+      "date": "2026-12-02",
+      "hubId": "WH-BLR",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 342
+    },
+    {
+      "date": "2026-12-03",
+      "hubId": "WH-BLR",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 322
+    },
+    {
+      "date": "2026-12-04",
+      "hubId": "WH-BLR",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 317
+    },
+    {
+      "date": "2026-12-05",
+      "hubId": "WH-BLR",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 246
+    },
+    {
+      "date": "2026-12-06",
+      "hubId": "WH-BLR",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 175
+    },
+    {
+      "date": "2026-12-07",
+      "hubId": "WH-BLR",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 334
+    },
+    {
+      "date": "2026-12-08",
+      "hubId": "WH-BLR",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 308
+    },
+    {
+      "date": "2026-12-09",
+      "hubId": "WH-BLR",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 353
+    },
+    {
+      "date": "2026-12-10",
+      "hubId": "WH-BLR",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 361
+    },
+    {
+      "date": "2026-12-11",
+      "hubId": "WH-BLR",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 327
+    },
+    {
+      "date": "2026-12-12",
+      "hubId": "WH-BLR",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 232
+    },
+    {
+      "date": "2026-12-13",
+      "hubId": "WH-BLR",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 177
+    },
+    {
+      "date": "2026-12-14",
+      "hubId": "WH-BLR",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 366
+    },
+    {
+      "date": "2026-12-15",
+      "hubId": "WH-BLR",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 331
+    },
+    {
+      "date": "2026-12-16",
+      "hubId": "WH-BLR",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 330
+    },
+    {
+      "date": "2026-12-17",
+      "hubId": "WH-BLR",
+      "sku": "DM-RCY-A4",
+      "consumedReams": 402
+    },
+    {
+      "date": "2026-11-18",
+      "hubId": "WH-BLR",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 169
+    },
+    {
+      "date": "2026-11-19",
+      "hubId": "WH-BLR",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 173
+    },
+    {
+      "date": "2026-11-20",
+      "hubId": "WH-BLR",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 155
+    },
+    {
+      "date": "2026-11-21",
+      "hubId": "WH-BLR",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 131
+    },
+    {
+      "date": "2026-11-22",
+      "hubId": "WH-BLR",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 85
+    },
+    {
+      "date": "2026-11-23",
+      "hubId": "WH-BLR",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 176
+    },
+    {
+      "date": "2026-11-24",
+      "hubId": "WH-BLR",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 157
+    },
+    {
+      "date": "2026-11-25",
+      "hubId": "WH-BLR",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 179
+    },
+    {
+      "date": "2026-11-26",
+      "hubId": "WH-BLR",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 186
+    },
+    {
+      "date": "2026-11-27",
+      "hubId": "WH-BLR",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 168
+    },
+    {
+      "date": "2026-11-28",
+      "hubId": "WH-BLR",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 124
+    },
+    {
+      "date": "2026-11-29",
+      "hubId": "WH-BLR",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 86
+    },
+    {
+      "date": "2026-11-30",
+      "hubId": "WH-BLR",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 164
+    },
+    {
+      "date": "2026-12-01",
+      "hubId": "WH-BLR",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 161
+    },
+    {
+      "date": "2026-12-02",
+      "hubId": "WH-BLR",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 170
+    },
+    {
+      "date": "2026-12-03",
+      "hubId": "WH-BLR",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 188
+    },
+    {
+      "date": "2026-12-04",
+      "hubId": "WH-BLR",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 157
+    },
+    {
+      "date": "2026-12-05",
+      "hubId": "WH-BLR",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 122
+    },
+    {
+      "date": "2026-12-06",
+      "hubId": "WH-BLR",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 82
+    },
+    {
+      "date": "2026-12-07",
+      "hubId": "WH-BLR",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 184
+    },
+    {
+      "date": "2026-12-08",
+      "hubId": "WH-BLR",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 183
+    },
+    {
+      "date": "2026-12-09",
+      "hubId": "WH-BLR",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 177
+    },
+    {
+      "date": "2026-12-10",
+      "hubId": "WH-BLR",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 182
+    },
+    {
+      "date": "2026-12-11",
+      "hubId": "WH-BLR",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 164
+    },
+    {
+      "date": "2026-12-12",
+      "hubId": "WH-BLR",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 117
+    },
+    {
+      "date": "2026-12-13",
+      "hubId": "WH-BLR",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 89
+    },
+    {
+      "date": "2026-12-14",
+      "hubId": "WH-BLR",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 185
+    },
+    {
+      "date": "2026-12-15",
+      "hubId": "WH-BLR",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 166
+    },
+    {
+      "date": "2026-12-16",
+      "hubId": "WH-BLR",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 160
+    },
+    {
+      "date": "2026-12-17",
+      "hubId": "WH-BLR",
+      "sku": "DM-120GSM-A3",
+      "consumedReams": 195
+    },
+    {
+      "date": "2026-11-18",
+      "hubId": "WH-CHN",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 206
+    },
+    {
+      "date": "2026-11-19",
+      "hubId": "WH-CHN",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 229
+    },
+    {
+      "date": "2026-11-20",
+      "hubId": "WH-CHN",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 223
+    },
+    {
+      "date": "2026-11-21",
+      "hubId": "WH-CHN",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 145
+    },
+    {
+      "date": "2026-11-22",
+      "hubId": "WH-CHN",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 101
+    },
+    {
+      "date": "2026-11-23",
+      "hubId": "WH-CHN",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 227
+    },
+    {
+      "date": "2026-11-24",
+      "hubId": "WH-CHN",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 222
+    },
+    {
+      "date": "2026-11-25",
+      "hubId": "WH-CHN",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 231
+    },
+    {
+      "date": "2026-11-26",
+      "hubId": "WH-CHN",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 217
+    },
+    {
+      "date": "2026-11-27",
+      "hubId": "WH-CHN",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 212
+    },
+    {
+      "date": "2026-11-28",
+      "hubId": "WH-CHN",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 158
+    },
+    {
+      "date": "2026-11-29",
+      "hubId": "WH-CHN",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 101
+    },
+    {
+      "date": "2026-11-30",
+      "hubId": "WH-CHN",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 245
+    },
+    {
+      "date": "2026-12-01",
+      "hubId": "WH-CHN",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 221
+    },
+    {
+      "date": "2026-12-02",
+      "hubId": "WH-CHN",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 215
+    },
+    {
+      "date": "2026-12-03",
+      "hubId": "WH-CHN",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 221
+    },
+    {
+      "date": "2026-12-04",
+      "hubId": "WH-CHN",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 233
+    },
+    {
+      "date": "2026-12-05",
+      "hubId": "WH-CHN",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 167
+    },
+    {
+      "date": "2026-12-06",
+      "hubId": "WH-CHN",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 104
+    },
+    {
+      "date": "2026-12-07",
+      "hubId": "WH-CHN",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 215
+    },
+    {
+      "date": "2026-12-08",
+      "hubId": "WH-CHN",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 212
+    },
+    {
+      "date": "2026-12-09",
+      "hubId": "WH-CHN",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 221
+    },
+    {
+      "date": "2026-12-10",
+      "hubId": "WH-CHN",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 245
+    },
+    {
+      "date": "2026-12-11",
+      "hubId": "WH-CHN",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 202
+    },
+    {
+      "date": "2026-12-12",
+      "hubId": "WH-CHN",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 157
+    },
+    {
+      "date": "2026-12-13",
+      "hubId": "WH-CHN",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 109
+    },
+    {
+      "date": "2026-12-14",
+      "hubId": "WH-CHN",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 244
+    },
+    {
+      "date": "2026-12-15",
+      "hubId": "WH-CHN",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 201
+    },
+    {
+      "date": "2026-12-16",
+      "hubId": "WH-CHN",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 218
+    },
+    {
+      "date": "2026-12-17",
+      "hubId": "WH-CHN",
+      "sku": "DM-80GSM-A4",
+      "consumedReams": 242
+    },
+    {
+      "date": "2026-11-18",
+      "hubId": "WH-MUM",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 202
+    },
+    {
+      "date": "2026-11-19",
+      "hubId": "WH-MUM",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 207
+    },
+    {
+      "date": "2026-11-20",
+      "hubId": "WH-MUM",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 187
+    },
+    {
+      "date": "2026-11-21",
+      "hubId": "WH-MUM",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 133
+    },
+    {
+      "date": "2026-11-22",
+      "hubId": "WH-MUM",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 101
+    },
+    {
+      "date": "2026-11-23",
+      "hubId": "WH-MUM",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 211
+    },
+    {
+      "date": "2026-11-24",
+      "hubId": "WH-MUM",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 190
+    },
+    {
+      "date": "2026-11-25",
+      "hubId": "WH-MUM",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 183
+    },
+    {
+      "date": "2026-11-26",
+      "hubId": "WH-MUM",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 214
+    },
+    {
+      "date": "2026-11-27",
+      "hubId": "WH-MUM",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 193
+    },
+    {
+      "date": "2026-11-28",
+      "hubId": "WH-MUM",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 143
+    },
+    {
+      "date": "2026-11-29",
+      "hubId": "WH-MUM",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 100
+    },
+    {
+      "date": "2026-11-30",
+      "hubId": "WH-MUM",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 223
+    },
+    {
+      "date": "2026-12-01",
+      "hubId": "WH-MUM",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 184
+    },
+    {
+      "date": "2026-12-02",
+      "hubId": "WH-MUM",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 196
+    },
+    {
+      "date": "2026-12-03",
+      "hubId": "WH-MUM",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 218
+    },
+    {
+      "date": "2026-12-04",
+      "hubId": "WH-MUM",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 179
+    },
+    {
+      "date": "2026-12-05",
+      "hubId": "WH-MUM",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 139
+    },
+    {
+      "date": "2026-12-06",
+      "hubId": "WH-MUM",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 95
+    },
+    {
+      "date": "2026-12-07",
+      "hubId": "WH-MUM",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 213
+    },
+    {
+      "date": "2026-12-08",
+      "hubId": "WH-MUM",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 204
+    },
+    {
+      "date": "2026-12-09",
+      "hubId": "WH-MUM",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 196
+    },
+    {
+      "date": "2026-12-10",
+      "hubId": "WH-MUM",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 199
+    },
+    {
+      "date": "2026-12-11",
+      "hubId": "WH-MUM",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 212
+    },
+    {
+      "date": "2026-12-12",
+      "hubId": "WH-MUM",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 151
+    },
+    {
+      "date": "2026-12-13",
+      "hubId": "WH-MUM",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 97
+    },
+    {
+      "date": "2026-12-14",
+      "hubId": "WH-MUM",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 198
+    },
+    {
+      "date": "2026-12-15",
+      "hubId": "WH-MUM",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 211
+    },
+    {
+      "date": "2026-12-16",
+      "hubId": "WH-MUM",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 202
+    },
+    {
+      "date": "2026-12-17",
+      "hubId": "WH-MUM",
+      "sku": "DM-90GSM-LGL",
+      "consumedReams": 207
+    }
+  ],
+  "restockOrders": [],
+  "simulation": {
+    "simulatedDayOffset": 0,
+    "demandSurgePercent": 0
+  }
 }

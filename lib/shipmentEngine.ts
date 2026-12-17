@@ -4,6 +4,7 @@ import {
   createInitialRestockOrders,
   createInitialSimulationState,
 } from '@/lib/inventorySeed'
+import { getHubLabel, getProductLabel, getStatusLabel } from '@/lib/labels'
 import {
   getCheckpointForProgress,
   getRouteDistanceKm,
@@ -293,15 +294,16 @@ export function createInitialState(nowMs: number = Date.now()): StoreState {
   for (const s of shipments) {
     const dispatchedMs = Date.parse(s.dispatchedAt)
     const updatedMs = Date.parse(s.updatedAt)
-    const destName = lookup.branch(s.destinationBranchId)?.name ?? s.destinationBranchId
-    const originName = lookup.warehouse(s.originWarehouseId)?.name ?? s.originWarehouseId
+    const destName = getHubLabel(s.destinationBranchId)
+    const originName = getHubLabel(s.originWarehouseId)
+    const cargoSummary = `${getProductLabel(s.paperSku).name} (${s.reams.toLocaleString()} reams)`
 
     events.push(
       makeEvent(
         dispatchedMs,
         s.id,
         'DISPATCHED',
-        `${s.reams.toLocaleString()} reams ${s.paperSku} dispatched from ${originName} to ${destName}`,
+        `${cargoSummary} — Dispatched from ${originName} to ${destName}`,
         seq++,
       ),
     )
@@ -312,7 +314,7 @@ export function createInitialState(nowMs: number = Date.now()): StoreState {
           updatedMs,
           s.id,
           'DELAY',
-          `Carrier ${s.carrier} reported delay near ${s.checkpoint}`,
+          `${cargoSummary} — Carrier ${s.carrier} reported delay near ${s.checkpoint}`,
           seq++,
         ),
       )
@@ -322,7 +324,7 @@ export function createInitialState(nowMs: number = Date.now()): StoreState {
           updatedMs,
           s.id,
           'MISSING',
-          `No telemetry ping since ${s.checkpoint}. Flagged missing`,
+          `${cargoSummary} — No telemetry ping since ${s.checkpoint}. Flagged Missing`,
           seq++,
         ),
       )
@@ -332,7 +334,7 @@ export function createInitialState(nowMs: number = Date.now()): StoreState {
           updatedMs,
           s.id,
           'DELIVERED',
-          `Signed POD received at ${destName} branch`,
+          `${cargoSummary} — Signed POD received at ${destName}`,
           seq++,
         ),
       )
@@ -342,7 +344,7 @@ export function createInitialState(nowMs: number = Date.now()): StoreState {
           updatedMs,
           s.id,
           'CHECKPOINT',
-          `Passed ${s.checkpoint} at ${s.progress}% (${s.speedKmh ?? 64} km/h)`,
+          `${cargoSummary} — Passed ${s.checkpoint} at ${s.progress}% (${s.speedKmh ?? 64} KM/H)`,
           seq++,
         ),
       )
@@ -482,13 +484,14 @@ export function createShipment(
     speedKmh: 0,
   }
 
-  const originName = lookup.warehouse(shipment.originWarehouseId)?.name ?? shipment.originWarehouseId
-  const destName = lookup.branch(shipment.destinationBranchId)?.name ?? shipment.destinationBranchId
+  const originName = getHubLabel(shipment.originWarehouseId)
+  const destName = getHubLabel(shipment.destinationBranchId)
+  const productName = getProductLabel(shipment.paperSku).name
   const event = makeEvent(
     nowMs,
     shipment.id,
     'DISPATCHED',
-    `${reams.toLocaleString()} reams ${shipment.paperSku} dispatched from ${originName} to ${destName}`,
+    `${productName} (${reams.toLocaleString()} reams) — Dispatched from ${originName} to ${destName}`,
     state.events.length + 1,
   )
 
@@ -501,6 +504,25 @@ export function createShipment(
       events: [event, ...state.events].slice(0, MAX_EVENTS_LOG),
     },
   }
+}
+
+function creditInventoryOnDeliveries(
+  inventory: StoreState['inventory'],
+  deliveredLoads: Array<{ hubId: string; sku: string; reams: number }>,
+  iso: string,
+): StoreState['inventory'] {
+  if (!inventory || deliveredLoads.length === 0) return inventory
+  return inventory.map((item) => {
+    const added = deliveredLoads
+      .filter((d) => d.hubId === item.hubId && d.sku === item.sku)
+      .reduce((sum, d) => sum + d.reams, 0)
+    if (added <= 0) return item
+    return {
+      ...item,
+      onHandReams: Math.min(item.maxCapacityReams, item.onHandReams + added),
+      updatedAt: iso,
+    }
+  })
 }
 
 export function updateShipmentStatus(
@@ -594,14 +616,23 @@ export function updateShipmentStatus(
           ? 'DELAY'
           : 'STATUS_CHANGE'
 
+  const cargoSummary = `${getProductLabel(target.paperSku).name} (${target.reams.toLocaleString()} reams)`
+  const destName = getHubLabel(target.destinationBranchId)
   const message =
     typeof input.message === 'string' && input.message.trim()
       ? input.message.trim()
       : input.status === 'MISSING'
-        ? `Flagged missing by operator at ${checkpoint}. Carrier ${target.carrier} notified`
-        : `Status changed ${target.status} to ${input.status} by operator`
+        ? `${cargoSummary} — Flagged Missing by operator at ${checkpoint}. Carrier ${target.carrier} notified`
+        : input.status === 'DELIVERED'
+          ? `${cargoSummary} — Delivered to ${destName}`
+          : `${cargoSummary} — Status changed ${getStatusLabel(target.status)} to ${getStatusLabel(input.status)} by operator`
 
   const event = makeEvent(nowMs, id, eventType, message, state.events.length + 1)
+
+  const deliveredCredit =
+    target.status !== 'DELIVERED' && input.status === 'DELIVERED'
+      ? [{ hubId: target.destinationBranchId, sku: target.paperSku, reams: target.reams }]
+      : []
 
   return {
     ok: true,
@@ -609,6 +640,7 @@ export function updateShipmentStatus(
     state: {
       ...state,
       shipments: state.shipments.map((s) => (s.id === id ? updated : s)),
+      inventory: creditInventoryOnDeliveries(state.inventory, deliveredCredit, iso),
       events: [event, ...state.events].slice(0, MAX_EVENTS_LOG),
     },
   }
@@ -638,11 +670,20 @@ export function advanceSimulationTick(
   const newEvents: ShipmentEvent[] = []
   let seq = state.events.length + 1
 
+  const deliveredCredits: Array<{ hubId: string; sku: string; reams: number }> = []
+
   const shipments = state.shipments.map((s, idx) => {
     if (s.status === 'DISPATCHED') {
       const step = deterministicTickStep(s, state.lastTickAt, idx)
       const progress = Math.min(100, s.progress + step)
       const delivered = progress >= 100
+      if (delivered) {
+        deliveredCredits.push({
+          hubId: s.destinationBranchId,
+          sku: s.paperSku,
+          reams: s.reams,
+        })
+      }
       const nextStatus: ShipmentStatus = delivered ? 'DELIVERED' : 'IN_TRANSIT'
       const speedKmh = delivered ? 0 : PRIORITY_SPEED_KMH[s.priority]
       const pos = interpolateRoutePosition(
@@ -655,7 +696,9 @@ export function advanceSimulationTick(
         s.destinationBranchId,
         progress,
       )
-      const originName = lookup.warehouse(s.originWarehouseId)?.name ?? s.originWarehouseId
+      const originName = getHubLabel(s.originWarehouseId)
+      const destName = getHubLabel(s.destinationBranchId)
+      const cargoSummary = `${getProductLabel(s.paperSku).name} (${s.reams.toLocaleString()} reams)`
 
       newEvents.push(
         makeEvent(
@@ -663,8 +706,8 @@ export function advanceSimulationTick(
           s.id,
           delivered ? 'DELIVERED' : 'PICKUP',
           delivered
-            ? `Delivered to ${lookup.branch(s.destinationBranchId)?.name ?? s.destinationBranchId}. ${s.reams.toLocaleString()} reams received`
-            : `Picked up by ${s.carrier} at ${originName} (${progress}%)`,
+            ? `${cargoSummary} — Delivered to ${destName}`
+            : `${cargoSummary} — Picked up by ${s.carrier} at ${originName} (${progress}%)`,
           seq++,
         ),
       )
@@ -687,6 +730,13 @@ export function advanceSimulationTick(
       const step = deterministicTickStep(s, state.lastTickAt, idx)
       const progress = Math.min(100, s.progress + step)
       const delivered = progress >= 100
+      if (delivered) {
+        deliveredCredits.push({
+          hubId: s.destinationBranchId,
+          sku: s.paperSku,
+          reams: s.reams,
+        })
+      }
       const nextStatus: ShipmentStatus = delivered ? 'DELIVERED' : 'IN_TRANSIT'
       const speedKmh = delivered
         ? 0
@@ -704,14 +754,16 @@ export function advanceSimulationTick(
         progress,
       )
 
+      const cargoSummary = `${getProductLabel(s.paperSku).name} (${s.reams.toLocaleString()} reams)`
+
       if (delivered) {
-        const destName = lookup.branch(s.destinationBranchId)?.name ?? s.destinationBranchId
+        const destName = getHubLabel(s.destinationBranchId)
         newEvents.push(
           makeEvent(
             nowMs,
             s.id,
             'DELIVERED',
-            `Delivered to ${destName} branch. ${s.reams.toLocaleString()} reams received`,
+            `${cargoSummary} — Delivered to ${destName}`,
             seq++,
           ),
         )
@@ -721,7 +773,7 @@ export function advanceSimulationTick(
             nowMs,
             s.id,
             'CHECKPOINT',
-            `Passed ${checkpoint} at ${progress}% (${speedKmh} km/h)`,
+            `${cargoSummary} — Passed ${checkpoint} at ${progress}% (${speedKmh} KM/H)`,
             seq++,
           ),
         )
@@ -748,6 +800,7 @@ export function advanceSimulationTick(
     ...state,
     lastTickAt: iso,
     shipments,
+    inventory: creditInventoryOnDeliveries(state.inventory, deliveredCredits, iso),
     events: [...newEvents.reverse(), ...state.events].slice(0, MAX_EVENTS_LOG),
   }
 }

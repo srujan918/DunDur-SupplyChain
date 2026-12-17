@@ -1,16 +1,37 @@
-import type { ShipmentStatus } from '@/lib/shipments/types'
+import type { Shipment, ShipmentStatus } from '@/lib/shipments/types'
 
 export interface ProductLabelInfo {
   name: string
+  shortBadge: string
   isRecycled: boolean
 }
 
 export const PRODUCT_LABEL_MAP: Record<string, ProductLabelInfo> = {
-  'DM-75GSM-A4': { name: 'Standard A4 Paper', isRecycled: false },
-  'DM-80GSM-A4': { name: 'Executive A4 Paper', isRecycled: false },
-  'DM-RCY-A4': { name: 'Recycled A4 Paper', isRecycled: true },
-  'DM-120GSM-A3': { name: 'Heavy A3 Paper', isRecycled: false },
-  'DM-90GSM-LGL': { name: 'Legal Bond Paper', isRecycled: false },
+  'DM-75GSM-A4': {
+    name: 'Standard A4 Paper',
+    shortBadge: 'Standard A4',
+    isRecycled: false,
+  },
+  'DM-80GSM-A4': {
+    name: 'Executive A4 Paper',
+    shortBadge: 'Executive A4',
+    isRecycled: false,
+  },
+  'DM-RCY-A4': {
+    name: 'Recycled A4 Paper',
+    shortBadge: 'Recycled A4',
+    isRecycled: true,
+  },
+  'DM-120GSM-A3': {
+    name: 'Heavy A3 Paper',
+    shortBadge: 'Heavy A3',
+    isRecycled: false,
+  },
+  'DM-90GSM-LGL': {
+    name: 'Legal Bond Paper',
+    shortBadge: 'Legal Bond',
+    isRecycled: false,
+  },
 }
 
 export const HUB_LABEL_MAP: Record<string, string> = {
@@ -41,6 +62,17 @@ export const STATUS_LABEL_MAP: Record<ShipmentStatus, string> = {
   DELIVERED: 'Delivered',
 }
 
+const EVENT_TYPE_LABEL_MAP: Record<string, string> = {
+  DISPATCHED: 'Dispatched',
+  PICKUP: 'Pickup',
+  CHECKPOINT: 'Checkpoint',
+  STATUS_CHANGE: 'Status Change',
+  DELAY: 'Delayed',
+  MISSING: 'Missing',
+  DELIVERED: 'Delivered',
+  SYSTEM: 'System',
+}
+
 /**
  * Formats internal shipment IDs (e.g. SHP-1001, SHP-1009, SHP-1010) into
  * clean short numbers (#101, #109, #110) while preserving sequence cleanly.
@@ -62,6 +94,7 @@ export function getProductLabel(sku: string): ProductLabelInfo {
   return (
     PRODUCT_LABEL_MAP[key] ?? {
       name: sku.trim(),
+      shortBadge: sku.trim(),
       isRecycled: key.includes('RCY'),
     }
   )
@@ -81,6 +114,50 @@ export function getSupplierLabel(supplierId: string): string {
 export function getStatusLabel(status: string): string {
   const key = status.trim().toUpperCase() as ShipmentStatus
   return STATUS_LABEL_MAP[key] ?? status
+}
+
+export function getEventTypeLabel(eventType: string): string {
+  const key = eventType.trim().toUpperCase()
+  return EVENT_TYPE_LABEL_MAP[key] ?? getStatusLabel(key)
+}
+
+/**
+ * Cleans legacy raw codes inside store.json event messages on render:
+ * - Replaces SKU codes (DM-RCY-A4 -> Recycled A4 Paper)
+ * - Replaces SHP-XXXX IDs with #10X
+ * - Replaces uppercase status enum words (DELIVERED -> Delivered)
+ * - Replaces hub codes/abbreviations (Bengaluru DC -> Bengaluru Hub, WH-BLR -> Bengaluru Hub)
+ * - Normalizes km/h -> KM/H
+ */
+export function humanizeEventMessage(
+  message: string,
+  _shipment?: Shipment | null,
+): string {
+  let out = message
+
+  for (const [sku, info] of Object.entries(PRODUCT_LABEL_MAP)) {
+    const escaped = sku.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    out = out.replace(new RegExp(`\\b${escaped}\\b`, 'gi'), info.name)
+  }
+
+  out = out.replace(/\bSHP-(\d+)\b/gi, (full) => formatShipmentNumber(full))
+
+  for (const [hubCode, hubName] of Object.entries(HUB_LABEL_MAP)) {
+    const escaped = hubCode.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    out = out.replace(new RegExp(`\\b${escaped}\\b`, 'gi'), hubName)
+  }
+
+  out = out
+    .replace(/\bBengaluru DC\b/gi, 'Bengaluru Hub')
+    .replace(/\bChennai Depot\b/gi, 'Chennai Hub')
+    .replace(/\bMumbai DC\b/gi, 'Mumbai Hub')
+
+  for (const [rawStatus, label] of Object.entries(STATUS_LABEL_MAP)) {
+    out = out.replace(new RegExp(`\\b${rawStatus}\\b`, 'g'), label)
+  }
+
+  out = out.replace(/\bkm\/h\b/gi, 'KM/H')
+  return out
 }
 
 /**
@@ -115,11 +192,13 @@ export function matchesSupplyQuery(
 
     const upper = str.toUpperCase()
     if (/^SHP-\d+$/i.test(str)) {
-      expanded.push(formatShipmentNumber(str).toLowerCase())
-      expanded.push(formatShipmentNumber(str).slice(1).toLowerCase())
+      const numLabel = formatShipmentNumber(str).toLowerCase()
+      expanded.push(numLabel, numLabel.slice(1))
     }
     if (PRODUCT_LABEL_MAP[upper]) {
       expanded.push(PRODUCT_LABEL_MAP[upper].name.toLowerCase())
+      expanded.push(PRODUCT_LABEL_MAP[upper].shortBadge.toLowerCase())
+      if (PRODUCT_LABEL_MAP[upper].isRecycled) expanded.push('recycled')
     }
     if (HUB_LABEL_MAP[upper]) {
       expanded.push(HUB_LABEL_MAP[upper].toLowerCase())
