@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useState } from 'react'
+import type { InventoryForecastItem } from '@/lib/inventoryEngine'
 import { useIntervention } from '@/lib/shipments/use-intervention'
 import type { Shipment, ShipmentEvent, ShipmentStatus } from '@/lib/shipments/types'
 import { FleetMap } from './fleet-map'
@@ -11,12 +12,14 @@ import { TelemetryInspector } from './telemetry-inspector'
 interface OpsDashboardProps {
   shipments: Shipment[]
   events: ShipmentEvent[]
+  inventoryItems?: InventoryForecastItem[]
   loading: boolean
   emptyMessage: string
   now: number
   canUpdateStatus?: boolean
   selectedId: string | null
   onSelect: (id: string) => void
+  onViewForecast?: (itemId: string) => void
   onUpdateStatus: (id: string, status: ShipmentStatus) => Promise<unknown>
   onFlagMissing: (id: string) => Promise<unknown>
 }
@@ -24,12 +27,14 @@ interface OpsDashboardProps {
 export function OpsDashboard({
   shipments,
   events,
+  inventoryItems = [],
   loading,
   emptyMessage,
   now,
   canUpdateStatus = true,
   selectedId,
   onSelect,
+  onViewForecast,
   onUpdateStatus,
   onFlagMissing,
 }: OpsDashboardProps) {
@@ -40,6 +45,13 @@ export function OpsDashboard({
   } | null>(null)
   const selected = shipments.find((s) => s.id === selectedId) ?? shipments[0] ?? null
   const activeId = selected?.id ?? null
+  const impactedInventoryItem = selected
+    ? inventoryItems.find(
+        (item) =>
+          item.hubId === selected.destinationBranchId &&
+          item.sku === selected.paperSku,
+      ) ?? null
+    : null
 
   const handleFocusStop = useCallback((lngLat: [number, number]) => {
     setFocusStopTarget((prev) => ({ lngLat, seq: (prev?.seq ?? 0) + 1 }))
@@ -64,6 +76,8 @@ export function OpsDashboard({
           loading={loading}
           now={now}
           canUpdateStatus={canUpdateStatus}
+          impactedInventoryItem={impactedInventoryItem}
+          onViewForecast={onViewForecast}
           onUpdateStatus={onUpdateStatus}
           onFlagMissing={onFlagMissing}
           onFocusStop={handleFocusStop}
@@ -71,7 +85,13 @@ export function OpsDashboard({
           onReroute={intervention.requestReroute}
           onDismissReroute={intervention.dismiss}
         />
-        <IncidentFeed events={events} loading={loading} selectedId={activeId} onSelect={onSelect} />
+        <IncidentFeed
+          events={events}
+          shipments={shipments}
+          loading={loading}
+          selectedId={activeId}
+          onSelect={onSelect}
+        />
         <QuickSelect
           shipments={shipments}
           loading={loading}

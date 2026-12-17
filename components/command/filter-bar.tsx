@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { useState } from 'react'
+import { getStatusLabel } from '@/lib/labels'
 import { STATUS_META } from '@/lib/shipments/format'
 import { SHIPMENT_STATUSES, type ShipmentStatus, type StatusFilter } from '@/lib/shipments/types'
 import { cn } from '@/lib/utils'
@@ -10,6 +11,7 @@ import { StatusDot } from './status-dot'
 export const WORKSPACE_TABS = [
   { id: 'matrix', label: 'Live Matrix' },
   { id: 'ledger', label: 'Event Ledger' },
+  { id: 'inventory', label: 'Inventory Predictor' },
 ] as const
 
 export type WorkspaceTab = (typeof WORKSPACE_TABS)[number]['id']
@@ -20,6 +22,7 @@ const FILTERS: StatusFilter[] = ['ALL', ...SHIPMENT_STATUSES]
 interface FilterBarProps {
   tab: WorkspaceTab
   onTabChange: (tab: WorkspaceTab) => void
+  criticalInventoryCount?: number
   filter: StatusFilter
   onFilterChange: (f: StatusFilter) => void
   counts: Record<StatusFilter, number>
@@ -27,7 +30,16 @@ interface FilterBarProps {
   onQueryChange: (q: string) => void
 }
 
-export function FilterBar({ tab, onTabChange, filter, onFilterChange, counts, query, onQueryChange }: FilterBarProps) {
+export function FilterBar({
+  tab,
+  onTabChange,
+  criticalInventoryCount = 0,
+  filter,
+  onFilterChange,
+  counts,
+  query,
+  onQueryChange,
+}: FilterBarProps) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-2 lg:px-6">
       <div role="tablist" aria-label="Workspace view" className="flex items-center rounded-sm bg-surface p-0.5">
@@ -54,48 +66,64 @@ export function FilterBar({ tab, onTabChange, filter, onFilterChange, counts, qu
                   className="pointer-events-none absolute inset-0 rounded-sm bg-signal"
                 />
               )}
-              <span className="relative">{t.label}</span>
+              <span className="relative inline-flex items-center gap-1.5">
+                {t.label}
+                {t.id === 'inventory' && criticalInventoryCount > 0 && (
+                  <span
+                    className={cn(
+                      'inline-flex min-w-4 items-center justify-center rounded-[2px] px-1 text-[10px] font-semibold tabular-nums',
+                      active
+                        ? 'bg-background/20 text-signal-foreground'
+                        : 'bg-status-missing/12 text-status-missing',
+                    )}
+                  >
+                    {criticalInventoryCount}
+                  </span>
+                )}
+              </span>
             </button>
           )
         })}
       </div>
 
-      <div className="flex min-w-0 flex-1 flex-wrap items-center justify-end gap-3">
-        <div role="radiogroup" aria-label="Filter by status" className="flex flex-wrap items-center gap-0.5">
-          {FILTERS.map((f) => {
-            const active = filter === f
-            return (
-              <button
-                key={f}
-                type="button"
-                role="radio"
-                aria-checked={active}
-                onClick={() => onFilterChange(f)}
-                className={cn(
-                  'relative inline-flex h-7 cursor-pointer select-none items-center gap-1.5 rounded-sm px-2 font-sans text-[11px] font-medium tracking-[0.03em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-1',
-                  active ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
-                )}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="filter-pill"
-                    transition={glide}
-                    className="pointer-events-none absolute inset-0 rounded-sm border border-signal/40 bg-signal/[0.06]"
-                  >
-                    <span className="absolute inset-x-1.5 bottom-0 h-0.5 bg-signal" />
-                  </motion.span>
-                )}
-                <span className="relative inline-flex items-center gap-1.5">
-                  {f !== 'ALL' && <StatusDot className={STATUS_META[f as ShipmentStatus].dot} />}
-                  {f}
-                  <span className="tabular-nums text-muted-foreground">{counts[f]}</span>
-                </span>
-              </button>
-            )
-          })}
+      {(tab === 'matrix' || tab === 'ledger') && (
+        <div className="flex min-w-0 flex-1 flex-wrap items-center justify-end gap-3">
+          <div role="radiogroup" aria-label="Filter by status" className="flex flex-wrap items-center gap-0.5">
+            {FILTERS.map((f) => {
+              const active = filter === f
+              return (
+                <button
+                  key={f}
+                  type="button"
+                  role="radio"
+                  aria-checked={active}
+                  onClick={() => onFilterChange(f)}
+                  className={cn(
+                    'relative inline-flex h-7 cursor-pointer select-none items-center gap-1.5 rounded-sm px-2 font-sans text-[11px] font-medium tracking-[0.03em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-1',
+                    active ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
+                  )}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="filter-pill"
+                      transition={glide}
+                      className="pointer-events-none absolute inset-0 rounded-sm border border-signal/40 bg-signal/[0.06]"
+                    >
+                      <span className="absolute inset-x-1.5 bottom-0 h-0.5 bg-signal" />
+                    </motion.span>
+                  )}
+                  <span className="relative inline-flex items-center gap-1.5">
+                    {f !== 'ALL' && <StatusDot className={STATUS_META[f as ShipmentStatus].dot} />}
+                    {f === 'ALL' ? 'All' : getStatusLabel(f)}
+                    <span className="tabular-nums text-muted-foreground">{counts[f]}</span>
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+          <SearchExpand value={query} onChange={onQueryChange} />
         </div>
-        <SearchExpand value={query} onChange={onQueryChange} />
-      </div>
+      )}
     </div>
   )
 }
@@ -128,7 +156,7 @@ function SearchExpand({ value, onChange }: { value: string; onChange: (v: string
           onKeyDown={(e) => {
             if (e.key === 'Escape') onChange('')
           }}
-          placeholder={expanded ? 'ID, SKU, branch, carrier' : 'Search'}
+          placeholder={expanded ? '#105, A4, recycled, Bengaluru' : 'Search'}
           className="w-full min-w-0 bg-transparent text-[11px] outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden"
         />
         {value && (

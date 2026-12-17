@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { formatShipmentNumber, getStatusLabel } from '@/lib/labels'
 import { STATUS_META } from '@/lib/shipments/format'
 import { SHIPMENT_STATUSES, type Shipment, type ShipmentStatus } from '@/lib/shipments/types'
 import { cn } from '@/lib/utils'
@@ -143,10 +144,12 @@ export function RowActionsMenu({
                 className="z-50 flex flex-col rounded-md border border-border bg-popover text-popover-foreground"
               >
                 <div className="flex items-center justify-between border-b border-hairline px-3 py-2">
-                  <span className="font-sans text-[11px] font-medium tabular-nums">{shipment.id}</span>
+                  <span title={shipment.id} className="font-sans text-[11px] font-medium tabular-nums">
+                    {formatShipmentNumber(shipment.id)}
+                  </span>
                   <span className={cn('inline-flex items-center gap-1.5 font-sans text-[10px] font-semibold tracking-[0.03em] tabular-nums', STATUS_META[shipment.status].text)}>
                     <StatusDot className={STATUS_META[shipment.status].dot} />
-                    {shipment.status}
+                    {getStatusLabel(shipment.status)}
                   </span>
                 </div>
 
@@ -175,7 +178,7 @@ export function RowActionsMenu({
                           {checked && <span className="size-1.5 rounded-full bg-foreground" />}
                         </span>
                         <StatusDot className={STATUS_META[s].dot} />
-                        {s}
+                        {getStatusLabel(s)}
                       </button>
                     )
                   })}

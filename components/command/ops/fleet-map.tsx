@@ -4,6 +4,7 @@ import * as maplibregl from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { fetchCorridorRoute } from '@/lib/osrm'
+import { formatShipmentNumber, getHubLabel } from '@/lib/labels'
 import {
   getCorridorWaypoints,
   getRouteStops,
@@ -11,7 +12,6 @@ import {
   type RouteStop,
 } from '@/lib/routes'
 import { STATUS_META } from '@/lib/shipments/format'
-import { lookup } from '@/lib/shipments/reference'
 import { isEnRoute, speedKmh } from '@/lib/shipments/telemetry'
 import type { Shipment } from '@/lib/shipments/types'
 import { cn } from '@/lib/utils'
@@ -293,7 +293,8 @@ function createMarkerDom(s: Shipment): Pick<MarkerEntry, 'root' | 'dot' | 'label
   labelRoot.style.pointerEvents = 'none'
 
   const badge = document.createElement('span')
-  badge.textContent = s.id
+  badge.textContent = formatShipmentNumber(s.id)
+  badge.title = s.id
   badge.className =
     'w-max inline-flex items-center whitespace-nowrap pointer-events-none rounded-[2px] border px-1.5 py-0.5 font-sans text-[11px] font-semibold tabular-nums'
   badge.style.width = 'max-content'
@@ -806,12 +807,8 @@ export function FleetMap({
     clearHubPins()
     const startCoord = corridorRoute.coords[0]
     const endCoord = corridorRoute.coords[corridorRoute.coords.length - 1]
-    const originName =
-      lookup.warehouse(selectedShipment.originWarehouseId)?.name ??
-      selectedShipment.originWarehouseId
-    const destName =
-      lookup.branch(selectedShipment.destinationBranchId)?.name ??
-      selectedShipment.destinationBranchId
+    const originName = getHubLabel(selectedShipment.originWarehouseId)
+    const destName = getHubLabel(selectedShipment.destinationBranchId)
 
     const originPin = new maplibregl.Marker({
       element: createOriginPinElement(originName),
@@ -1144,9 +1141,12 @@ export function FleetMap({
                         selected ? 'bg-surface' : 'hover:bg-surface/70',
                       )}
                     >
-                      <span className="inline-flex items-center gap-2 font-sans text-[11px] font-medium tabular-nums">
+                      <span
+                        title={s.id}
+                        className="inline-flex items-center gap-2 font-sans text-[11px] font-medium tabular-nums"
+                      >
                         <StatusDot className={STATUS_META[s.status].dot} />
-                        {s.id}
+                        {formatShipmentNumber(s.id)}
                       </span>
                       <span
                         className={cn(

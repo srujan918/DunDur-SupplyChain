@@ -1,8 +1,14 @@
 'use client'
 
 import { AnimatePresence, motion } from 'framer-motion'
+import { useMemo } from 'react'
+import {
+  formatShipmentNumber,
+  getEventTypeLabel,
+  humanizeEventMessage,
+} from '@/lib/labels'
 import { formatClock } from '@/lib/shipments/format'
-import type { ShipmentEvent, ShipmentEventType } from '@/lib/shipments/types'
+import type { Shipment, ShipmentEvent, ShipmentEventType } from '@/lib/shipments/types'
 import { cn } from '@/lib/utils'
 import { Panel } from './panel'
 
@@ -15,12 +21,17 @@ const TYPE_TONE: Partial<Record<ShipmentEventType, string>> = {
 
 interface IncidentFeedProps {
   events: ShipmentEvent[]
+  shipments?: Shipment[]
   loading: boolean
   selectedId: string | null
   onSelect: (id: string) => void
 }
 
-export function IncidentFeed({ events, loading, selectedId, onSelect }: IncidentFeedProps) {
+export function IncidentFeed({ events, shipments = [], loading, selectedId, onSelect }: IncidentFeedProps) {
+  const shipmentsById = useMemo(
+    () => new Map(shipments.map((s) => [s.id, s])),
+    [shipments],
+  )
   const latest = events.filter((e) => e.shipmentId).slice(0, 5)
   const alertCount = latest.filter((e) => e.type === 'DELAY' || e.type === 'MISSING').length
 
@@ -60,8 +71,11 @@ export function IncidentFeed({ events, loading, selectedId, onSelect }: Incident
                   <span className="font-sans text-[11px] font-normal tracking-normal tabular-nums text-muted-foreground">
                     {formatClock(e.ts)}
                   </span>
-                  <span className="font-sans text-[11px] font-medium tracking-[0.01em] tabular-nums">
-                    {e.shipmentId}
+                  <span
+                    title={e.shipmentId ?? undefined}
+                    className="font-sans text-[11px] font-medium tracking-[0.01em] tabular-nums"
+                  >
+                    {e.shipmentId ? formatShipmentNumber(e.shipmentId) : 'SYS'}
                   </span>
                   <span
                     className={cn(
@@ -69,9 +83,14 @@ export function IncidentFeed({ events, loading, selectedId, onSelect }: Incident
                       TYPE_TONE[e.type] ?? 'text-muted-foreground',
                     )}
                   >
-                    {e.type}
+                    {getEventTypeLabel(e.type)}
                   </span>
-                  <span className="truncate font-sans text-muted-foreground">{e.message}</span>
+                  <span className="truncate font-sans text-muted-foreground">
+                    {humanizeEventMessage(
+                      e.message,
+                      e.shipmentId ? shipmentsById.get(e.shipmentId) : undefined,
+                    )}
+                  </span>
                 </button>
               </motion.li>
             ))}

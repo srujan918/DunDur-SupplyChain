@@ -39,7 +39,7 @@ export const KPI_CELLS: KpiCell[] = [
     tag: 'SDG 13',
     value: (k) => nf1.format(k.totalCo2Kg),
     unit: 'kg CO2e',
-    detail: () => 'totalCo2Kg tracked',
+    detail: () => 'total CO₂e tracked',
   },
 ]
 

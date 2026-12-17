@@ -266,6 +266,14 @@ export function useShipmentCommand() {
     [state, lastTick],
   )
 
+  const syncServerState = useCallback(
+    (next: StoreState) => {
+      stateSeqRef.current += 1
+      applyServerState(next)
+    },
+    [applyServerState],
+  )
+
   return {
     shipments: state?.shipments ?? [],
     events: state?.events ?? [],
@@ -278,6 +286,7 @@ export function useShipmentCommand() {
     updateStatus,
     flagMissing,
     resetDemo,
+    syncServerState,
   }
 }
 

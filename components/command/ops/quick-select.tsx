@@ -1,8 +1,8 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import { formatShipmentNumber, getHubLabel, getProductLabel } from '@/lib/labels'
 import { STATUS_META, nf } from '@/lib/shipments/format'
-import { lookup } from '@/lib/shipments/reference'
 import type { Shipment } from '@/lib/shipments/types'
 import { cn } from '@/lib/utils'
 import { StatusDot } from '../status-dot'
@@ -64,22 +64,26 @@ export function QuickSelect({ shipments, loading, emptyMessage, selectedId, onSe
                 >
                   {selected && <span aria-hidden="true" className="absolute inset-y-1 left-0 w-0.5 bg-signal" />}
                   <span
+                    title={s.id}
                     className={cn(
                       'font-sans text-[12px] font-medium tracking-[0.01em] tabular-nums',
                       selected && 'text-signal-hover',
                     )}
                   >
-                    {s.id}
+                    {formatShipmentNumber(s.id)}
                   </span>
                   <StatusDot className={STATUS_META[s.status].dot} />
                   <span className="flex min-w-0 items-baseline gap-2 text-[11px]">
                     <span className="truncate">
-                      {lookup.warehouse(s.originWarehouseId)?.name ?? s.originWarehouseId}
+                      {getHubLabel(s.originWarehouseId)}
                       <span className="px-1 text-muted-foreground">{'>'}</span>
-                      {lookup.branch(s.destinationBranchId)?.name ?? s.destinationBranchId}
+                      {getHubLabel(s.destinationBranchId)}
                     </span>
-                    <span className="shrink-0 font-sans text-[10px] tabular-nums text-muted-foreground">
-                      {s.paperSku} {'·'} {nf.format(s.reams)}
+                    <span
+                      title={s.paperSku}
+                      className="shrink-0 font-sans text-[10px] tabular-nums text-muted-foreground"
+                    >
+                      {getProductLabel(s.paperSku).shortBadge} {'·'} {nf.format(s.reams)}
                     </span>
                   </span>
                   <span className="flex items-center gap-2">

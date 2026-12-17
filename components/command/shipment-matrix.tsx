@@ -2,8 +2,15 @@
 
 import { AnimatePresence, motion } from 'framer-motion'
 import type { ReactNode } from 'react'
+import {
+  formatShipmentNumber,
+  getHubLabel,
+  getProductLabel,
+  getStatusLabel,
+  getSupplierLabel,
+  humanizeEventMessage,
+} from '@/lib/labels'
 import { STATUS_META, formatEta, nf } from '@/lib/shipments/format'
-import { PAPER_SKUS, lookup } from '@/lib/shipments/reference'
 import type { Shipment, ShipmentStatus } from '@/lib/shipments/types'
 import { cn } from '@/lib/utils'
 import { RowActionsMenu } from './row-actions-menu'
@@ -29,10 +36,12 @@ export const MATRIX_COLUMNS: MatrixColumn[] = [
     className: 'w-28',
     render: (s) => (
       <div className="flex flex-col">
-        <span className="font-sans text-xs font-medium tabular-nums">{s.id}</span>
+        <span title={s.id} className="font-sans text-xs font-medium tabular-nums">
+          {formatShipmentNumber(s.id)}
+        </span>
         {s.priority !== 'STANDARD' && (
           <span className={cn('font-sans text-[10px] font-semibold tracking-[0.03em] tabular-nums', s.priority === 'CRITICAL' ? 'text-destructive' : 'text-muted-foreground')}>
-            {s.priority}
+            {s.priority === 'CRITICAL' ? 'Critical' : 'Expedited'}
           </span>
         )}
       </div>
@@ -40,16 +49,20 @@ export const MATRIX_COLUMNS: MatrixColumn[] = [
   },
   {
     key: 'sku',
-    header: 'SKU / Qty',
-    render: (s) => (
-      <div className="flex flex-col">
-        <span className="font-sans text-xs font-medium tabular-nums">{s.paperSku}</span>
-        <span className="text-[11px] text-muted-foreground">
-          <span className="font-sans tabular-nums">{nf.format(s.reams)}</span> reams
-          <span className="sr-only">, {PAPER_SKUS.find((p) => p.id === s.paperSku)?.label}</span>
-        </span>
-      </div>
-    ),
+    header: 'Product / Qty',
+    render: (s) => {
+      const product = getProductLabel(s.paperSku)
+      return (
+        <div className="flex flex-col">
+          <span title={s.paperSku} className="font-sans text-xs font-medium tabular-nums">
+            {product.name}
+          </span>
+          <span className="text-[11px] text-muted-foreground">
+            <span className="font-sans tabular-nums">{nf.format(s.reams)}</span> reams
+          </span>
+        </div>
+      )
+    },
   },
   {
     key: 'route',
@@ -57,9 +70,9 @@ export const MATRIX_COLUMNS: MatrixColumn[] = [
     render: (s) => (
       <div className="flex flex-col">
         <span className="text-xs whitespace-nowrap">
-          {lookup.warehouse(s.originWarehouseId)?.name ?? s.originWarehouseId}
+          {getHubLabel(s.originWarehouseId)}
           <span className="px-1 text-muted-foreground" aria-label="to">{'>'}</span>
-          {lookup.branch(s.destinationBranchId)?.name ?? s.destinationBranchId}
+          {getHubLabel(s.destinationBranchId)}
         </span>
         <span className="font-sans text-[11px] tabular-nums text-muted-foreground">{nf.format(s.distanceKm)} km</span>
       </div>
@@ -70,7 +83,7 @@ export const MATRIX_COLUMNS: MatrixColumn[] = [
     header: 'Supplier / Carrier',
     render: (s) => (
       <div className="flex flex-col">
-        <span className="text-xs whitespace-nowrap">{lookup.supplier(s.supplierId)?.name ?? s.supplierId}</span>
+        <span className="text-xs whitespace-nowrap">{getSupplierLabel(s.supplierId)}</span>
         <span className="text-[11px] whitespace-nowrap text-muted-foreground">{s.carrier}</span>
       </div>
     ),
@@ -81,7 +94,7 @@ export const MATRIX_COLUMNS: MatrixColumn[] = [
     render: (s) => (
       <span className={cn('inline-flex items-center gap-2 font-sans text-[11px] font-semibold tracking-[0.03em] whitespace-nowrap tabular-nums', STATUS_META[s.status].text)}>
         <StatusDot className={STATUS_META[s.status].dot} />
-        {s.status}
+        {getStatusLabel(s.status)}
       </span>
     ),
   },
@@ -115,7 +128,7 @@ export const MATRIX_COLUMNS: MatrixColumn[] = [
     header: 'Checkpoint & ETA',
     render: (s, ctx) => (
       <div className="flex flex-col">
-        <span className="text-xs whitespace-nowrap">{s.checkpoint}</span>
+        <span className="text-xs whitespace-nowrap">{humanizeEventMessage(s.checkpoint, s)}</span>
         <span className="font-sans text-[11px] tabular-nums text-muted-foreground">
           {s.status === 'DELIVERED' ? 'Closed' : s.status === 'MISSING' ? 'ETA unknown' : `ETA ${formatEta(s.etaIso, ctx.now)}`}
         </span>

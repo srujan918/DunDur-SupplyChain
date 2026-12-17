@@ -2,9 +2,16 @@
 
 import { motion } from 'framer-motion'
 import type { ReactNode } from 'react'
+import {
+  formatShipmentNumber,
+  getHubLabel,
+  getProductLabel,
+  getStatusLabel,
+  humanizeEventMessage,
+} from '@/lib/labels'
+import type { InventoryForecastItem } from '@/lib/inventoryEngine'
 import { getNextStop, getRouteStops, type RouteStop } from '@/lib/routes'
 import { STATUS_META, formatEtaClock, nf } from '@/lib/shipments/format'
-import { PAPER_SKUS, lookup } from '@/lib/shipments/reference'
 import { MAX_KMH, speedKmh } from '@/lib/shipments/telemetry'
 import type { Shipment, ShipmentStatus } from '@/lib/shipments/types'
 import { cn } from '@/lib/utils'
@@ -38,6 +45,8 @@ interface TelemetryInspectorProps {
   loading: boolean
   now: number
   canUpdateStatus?: boolean
+  impactedInventoryItem?: InventoryForecastItem | null
+  onViewForecast?: (itemId: string) => void
   onUpdateStatus: (id: string, status: ShipmentStatus) => Promise<unknown>
   onFlagMissing: (id: string) => Promise<unknown>
   onFocusStop?: (lngLat: [number, number]) => void
@@ -51,6 +60,8 @@ export function TelemetryInspector({
   loading,
   now,
   canUpdateStatus = true,
+  impactedInventoryItem = null,
+  onViewForecast,
   onUpdateStatus,
   onFlagMissing,
   onFocusStop,
@@ -71,20 +82,21 @@ export function TelemetryInspector({
   const kmh = speedKmh(s, now)
   const eta = s.status === 'DELIVERED' ? 'Closed' : s.status === 'MISSING' ? 'Unknown' : formatEtaClock(s.etaIso)
   const closed = s.status === 'MISSING' || s.status === 'DELIVERED'
-  const skuLabel = PAPER_SKUS.find((p) => p.id === s.paperSku)?.label
+  const product = getProductLabel(s.paperSku)
   const stops = getRouteStops(s.originWarehouseId, s.destinationBranchId)
   const nextStop = getNextStop(s.originWarehouseId, s.destinationBranchId, s.progress, s.distanceKm)
-  const destLabel = lookup.branch(s.destinationBranchId)?.name ?? s.destinationBranchId
+  const destLabel = getHubLabel(s.destinationBranchId)
   const fillPct = computeStepperFillPct(stops, s.progress)
+  const priorityLabel = s.priority === 'CRITICAL' ? 'Critical' : s.priority === 'EXPEDITED' ? 'Expedited' : 'Standard'
 
   return (
     <Panel
       title={
-        <span className="font-sans text-xs font-medium tabular-nums text-foreground normal-case tracking-normal">
-          {s.id}
+        <span title={s.id} className="font-sans text-xs font-medium tabular-nums text-foreground normal-case tracking-normal">
+          {formatShipmentNumber(s.id)}
           <span className="px-1.5 text-signal">{'•'}</span>
           <span className={cn('text-[11px] font-semibold tracking-[0.03em]', s.priority === 'CRITICAL' ? 'text-destructive' : 'text-muted-foreground')}>
-            {s.priority}
+            {priorityLabel}
           </span>
         </span>
       }
@@ -117,27 +129,29 @@ export function TelemetryInspector({
       <dl className="grid grid-cols-2 gap-x-4 gap-y-3 px-4 py-3">
         <Field label="Route">
           <span className="text-xs">
-            {lookup.warehouse(s.originWarehouseId)?.name ?? s.originWarehouseId}
+            {getHubLabel(s.originWarehouseId)}
             <span className="px-1 text-muted-foreground" aria-label="to">{'->'}</span>
-            {lookup.branch(s.destinationBranchId)?.name ?? s.destinationBranchId}
+            {destLabel}
           </span>
           <span className="font-sans text-[11px] tabular-nums text-muted-foreground">{nf.format(s.distanceKm)} km</span>
         </Field>
         <Field label="Cargo">
-          <span className="font-sans text-xs font-medium tabular-nums">{s.paperSku}</span>
+          <span title={s.paperSku} className="font-sans text-xs font-medium tabular-nums">
+            {product.name}
+          </span>
           <span className="text-[11px] text-muted-foreground">
             <span className="font-sans tabular-nums">{nf.format(s.reams)}</span> reams
-            {skuLabel && <span className="sr-only">, {skuLabel}</span>}
+            {product.isRecycled && ' · Recycled'}
           </span>
         </Field>
         <Field label="Carrier">
           <span className="text-xs">{s.carrier}</span>
-          <span className="text-[11px] text-muted-foreground">{s.checkpoint}</span>
+          <span className="text-[11px] text-muted-foreground">{humanizeEventMessage(s.checkpoint, s)}</span>
         </Field>
         <Field label="Status">
           <span className={cn('inline-flex items-center gap-2 font-sans text-[11px] font-semibold tracking-[0.03em]', STATUS_META[s.status].text)}>
             <StatusDot className={STATUS_META[s.status].dot} />
-            {s.status}
+            {getStatusLabel(s.status)}
           </span>
         </Field>
       </dl>
@@ -229,6 +243,54 @@ export function TelemetryInspector({
         </div>
         <span className="w-10 text-right font-sans text-xs font-medium tabular-nums">{Math.round(s.progress)}%</span>
       </div>
+
+      {(s.status === 'DELAYED' || s.status === 'MISSING') && impactedInventoryItem && (
+        <div className="flex items-center justify-between gap-3 border-t border-hairline bg-surface/65 px-4 py-2 text-[11px]">
+          <span className="flex min-w-0 items-center gap-2">
+            <StatusDot
+              className={
+                impactedInventoryItem.health === 'CRITICAL'
+                  ? 'bg-status-missing'
+                  : impactedInventoryItem.health === 'AT_RISK'
+                    ? 'bg-status-delayed'
+                    : 'bg-status-delivered'
+              }
+            />
+            <span className="truncate font-sans tabular-nums text-foreground">
+              <span className="font-medium">Stock Impact:</span>{' '}
+              {impactedInventoryItem.hubName} {'·'} {impactedInventoryItem.productName} is{' '}
+              <span
+                className={cn(
+                  'font-semibold',
+                  impactedInventoryItem.health === 'CRITICAL'
+                    ? 'text-status-missing'
+                    : impactedInventoryItem.health === 'AT_RISK'
+                      ? 'text-status-delayed'
+                      : 'text-status-delivered',
+                )}
+              >
+                {impactedInventoryItem.health === 'CRITICAL'
+                  ? 'Critical'
+                  : impactedInventoryItem.health === 'AT_RISK'
+                    ? 'At Risk'
+                    : 'Healthy'}
+              </span>{' '}
+              <span className="text-muted-foreground">
+                ({impactedInventoryItem.daysOfCoverEffective} days cover)
+              </span>
+            </span>
+          </span>
+          {onViewForecast && (
+            <button
+              type="button"
+              onClick={() => onViewForecast(impactedInventoryItem.id)}
+              className="shrink-0 cursor-pointer font-sans text-[11px] font-semibold text-signal-hover hover:underline focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              View Forecast
+            </button>
+          )}
+        </div>
+      )}
 
       <div className="flex flex-wrap items-stretch gap-2 border-t border-hairline px-4 py-3">
         <RowActionsMenu

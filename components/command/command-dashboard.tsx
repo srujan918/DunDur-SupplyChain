@@ -7,28 +7,28 @@ import {
   getRolePermissions,
   saveSession,
 } from '@/lib/auth/session'
-import { lookup } from '@/lib/shipments/reference'
+import { humanizeEventMessage, matchesSupplyQuery } from '@/lib/labels'
 import { SHIPMENT_STATUSES, type Shipment, type StatusFilter } from '@/lib/shipments/types'
+import { useInventoryCommand } from '@/lib/shipments/use-inventory-command'
 import { useShipmentCommand } from '@/lib/shipments/use-shipment-command'
 import { DispatchDrawer } from './dispatch-drawer'
 import { EventLedger } from './event-ledger'
 import { FilterBar, type WorkspaceTab } from './filter-bar'
 import { HeaderBar } from './header-bar'
-import { KpiStrip } from './kpi-strip'
+import { InventoryPredictor } from './inventory-predictor'
 import { OpsDashboard } from './ops/ops-dashboard'
 import { StatusBar } from './status-bar'
 
 function matchesQuery(s: Shipment, q: string) {
-  const haystack = [
+  return matchesSupplyQuery(q, [
     s.id,
     s.paperSku,
     s.carrier,
+    s.originWarehouseId,
     s.destinationBranchId,
-    lookup.branch(s.destinationBranchId)?.name ?? '',
-  ]
-    .join(' ')
-    .toLowerCase()
-  return haystack.includes(q)
+    s.supplierId,
+    s.status,
+  ])
 }
 
 interface CommandDashboardProps {
@@ -43,7 +43,26 @@ export function CommandDashboard({ initialSession }: CommandDashboardProps) {
   const [query, setQuery] = useState('')
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [selectedId, setSelectedId] = useState<string | null>(null)
+  const [selectedInventoryItemId, setSelectedInventoryItemId] = useState<string | null>(null)
   const closeDrawer = useCallback(() => setDrawerOpen(false), [])
+
+  const inventorySyncSignature = useMemo(
+    () =>
+      `${cmd.lastTick ?? 0}:${cmd.shipments.map((s) => `${s.id}:${s.status}:${s.reams}`).join('|')}`,
+    [cmd.lastTick, cmd.shipments],
+  )
+  const inventoryCmd = useInventoryCommand(inventorySyncSignature, cmd.syncServerState)
+
+  const handleViewForecast = useCallback((itemId: string) => {
+    setSelectedInventoryItemId(itemId)
+    setTab('inventory')
+  }, [])
+
+  const handleTrackShipment = useCallback((shipmentId: string) => {
+    setSelectedId(shipmentId)
+    setFilter('ALL')
+    setTab('matrix')
+  }, [])
 
   useEffect(() => {
     saveSession(initialSession)
@@ -73,9 +92,29 @@ export function CommandDashboard({ initialSession }: CommandDashboardProps) {
 
   const visibleEvents = useMemo(() => {
     if (filter === 'ALL' && !q) return cmd.events
-    const ids = new Set(visibleShipments.map((s) => s.id))
-    return cmd.events.filter((e) => e.shipmentId && ids.has(e.shipmentId))
-  }, [cmd.events, visibleShipments, filter, q])
+    const shipmentsById = new Map(cmd.shipments.map((s) => [s.id, s]))
+    const visibleIds = new Set(visibleShipments.map((s) => s.id))
+
+    return cmd.events.filter((e) => {
+      const linked = e.shipmentId ? shipmentsById.get(e.shipmentId) : undefined
+      if (filter !== 'ALL') {
+        if (!e.shipmentId || !visibleIds.has(e.shipmentId)) return false
+      }
+      if (!q) return true
+      if (e.shipmentId && visibleIds.has(e.shipmentId)) return true
+      return matchesSupplyQuery(q, [
+        e.shipmentId,
+        e.type,
+        e.message,
+        humanizeEventMessage(e.message, linked),
+        linked?.paperSku,
+        linked?.originWarehouseId,
+        linked?.destinationBranchId,
+        linked?.carrier,
+        linked?.status,
+      ])
+    })
+  }, [cmd.events, cmd.shipments, visibleShipments, filter, q])
 
   const emptyMessage = q || filter !== 'ALL' ? 'No shipments match the current filter and search.' : 'No shipments yet. Dispatch one to begin tracking.'
 
@@ -84,6 +123,7 @@ export function CommandDashboard({ initialSession }: CommandDashboardProps) {
       <HeaderBar
         live={cmd.live}
         loading={cmd.loading}
+        activeTab={tab}
         session={session}
         permissions={permissions}
         onToggleLive={cmd.toggleLive}
@@ -93,10 +133,10 @@ export function CommandDashboard({ initialSession }: CommandDashboardProps) {
         }}
         onSignOut={handleSignOut}
       />
-      <KpiStrip kpis={cmd.kpis} />
       <FilterBar
         tab={tab}
         onTabChange={setTab}
+        criticalInventoryCount={inventoryCmd.dashboard?.kpis.criticalCount ?? 0}
         filter={filter}
         onFilterChange={setFilter}
         counts={counts}
@@ -108,29 +148,52 @@ export function CommandDashboard({ initialSession }: CommandDashboardProps) {
           <OpsDashboard
             shipments={visibleShipments}
             events={visibleEvents}
+            inventoryItems={inventoryCmd.dashboard?.items ?? []}
             loading={cmd.loading}
             emptyMessage={emptyMessage}
             now={cmd.lastTick ?? 0}
             canUpdateStatus={permissions.canUpdateStatus}
             selectedId={selectedId}
             onSelect={setSelectedId}
+            onViewForecast={handleViewForecast}
             onUpdateStatus={cmd.updateStatus}
             onFlagMissing={cmd.flagMissing}
           />
-        ) : (
+        ) : tab === 'ledger' ? (
           <EventLedger
             events={visibleEvents}
             shipments={cmd.shipments}
+            kpis={cmd.kpis}
             loading={cmd.loading}
             emptyMessage="No events for the current filter."
+          />
+        ) : (
+          <InventoryPredictor
+            inventoryCmd={inventoryCmd}
+            selectedItemId={selectedInventoryItemId}
+            onSelectItem={setSelectedInventoryItemId}
+            canDispatch={permissions.canDispatch}
+            onTrackShipment={handleTrackShipment}
           />
         )}
       </main>
       <StatusBar
         lastTick={cmd.lastTick}
-        shown={tab === 'matrix' ? visibleShipments.length : visibleEvents.length}
-        total={tab === 'matrix' ? cmd.shipments.length : cmd.events.length}
-        unit={tab === 'matrix' ? 'shipments' : 'events'}
+        shown={
+          tab === 'matrix'
+            ? visibleShipments.length
+            : tab === 'ledger'
+              ? visibleEvents.length
+              : inventoryCmd.dashboard?.items.length ?? 0
+        }
+        total={
+          tab === 'matrix'
+            ? cmd.shipments.length
+            : tab === 'ledger'
+              ? cmd.events.length
+              : inventoryCmd.dashboard?.items.length ?? 0
+        }
+        unit={tab === 'matrix' ? 'shipments' : tab === 'ledger' ? 'events' : 'hub SKUs'}
       />
       <DispatchDrawer open={drawerOpen} onClose={closeDrawer} onDispatch={cmd.dispatchShipment} />
     </div>

@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from 'framer-motion'
 import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
+import { getHubLabel, getProductLabel } from '@/lib/labels'
 import { BRANCHES, CARRIERS, PAPER_SKUS, SUPPLIERS, WAREHOUSES, estimateCo2Kg } from '@/lib/shipments/reference'
 import { nf1 } from '@/lib/shipments/format'
 import { type DispatchInput, type MutationResult, PRIORITIES } from '@/lib/shipments/types'
@@ -126,10 +127,10 @@ export function DispatchDrawer({ open, onClose, onDispatch }: DispatchDrawerProp
               </AnimatePresence>
 
               <div className="grid grid-cols-2 gap-x-3 gap-y-4 px-5 py-5">
-                <Field label="Paper SKU" name="paperSku" span>
+                <Field label="Paper Product" name="paperSku" span>
                   <select value={form.paperSku} onChange={(e) => set('paperSku', e.target.value)} className={inputCls}>
                     {PAPER_SKUS.map((p) => (
-                      <option key={p.id} value={p.id}>{p.id} ({p.label})</option>
+                      <option key={p.id} value={p.id}>{getProductLabel(p.id).name} ({p.label})</option>
                     ))}
                   </select>
                 </Field>
@@ -138,18 +139,22 @@ export function DispatchDrawer({ open, onClose, onDispatch }: DispatchDrawerProp
                 </Field>
                 <Field label="Priority" name="priority">
                   <select value={form.priority} onChange={(e) => set('priority', e.target.value as DispatchInput['priority'])} className={inputCls}>
-                    {PRIORITIES.map((p) => <option key={p} value={p}>{p}</option>)}
+                    {PRIORITIES.map((p) => (
+                      <option key={p} value={p}>
+                        {p === 'CRITICAL' ? 'Critical' : p === 'EXPEDITED' ? 'Expedited' : 'Standard'}
+                      </option>
+                    ))}
                   </select>
                 </Field>
-                <Field label="Origin Warehouse" name="originWarehouseId">
+                <Field label="Origin Hub" name="originWarehouseId">
                   <select value={form.originWarehouseId} onChange={(e) => set('originWarehouseId', e.target.value)} className={inputCls}>
-                    {WAREHOUSES.map((w) => <option key={w.id} value={w.id}>{w.name}</option>)}
+                    {WAREHOUSES.map((w) => <option key={w.id} value={w.id}>{getHubLabel(w.id)}</option>)}
                   </select>
                 </Field>
                 <Field label="Destination Branch" name="destinationBranchId">
                   <select value={form.destinationBranchId} onChange={(e) => set('destinationBranchId', e.target.value)} className={inputCls}>
                     <option value="">Select branch</option>
-                    {BRANCHES.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
+                    {BRANCHES.map((b) => <option key={b.id} value={b.id}>{getHubLabel(b.id)}</option>)}
                   </select>
                 </Field>
                 <Field label="Supplier" name="supplierId" span>
