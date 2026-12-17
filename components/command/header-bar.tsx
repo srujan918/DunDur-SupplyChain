@@ -33,9 +33,14 @@ export function HeaderBar({
   return (
     <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-border px-4 py-3 lg:px-6">
       <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2">
-        <h1 className="text-sm font-semibold tracking-wide whitespace-nowrap">
-          DUNDER MIFFLIN <span className="text-muted-foreground">{'//'}</span> SUPPLY CHAIN COMMAND
-        </h1>
+        <div className="flex flex-col leading-tight">
+          <h1 className="text-sm font-semibold tracking-wide whitespace-nowrap">
+            DUNDER MIFFLIN <span className="text-muted-foreground">{'//'}</span> SUPPLY CHAIN COMMAND
+          </h1>
+          <p className="text-[11px] font-normal tracking-normal text-muted-foreground whitespace-nowrap">
+            Limitless Paper in a Paperless World
+          </p>
+        </div>
         <span className="rounded-sm border border-border bg-surface px-1.5 py-0.5 font-sans text-[11px] font-medium tracking-[0.04em] text-muted-foreground tabular-nums">
           {activeTab === 'inventory' ? 'CP-02: INVENTORY PREDICTOR' : 'CP-01: SHIPMENT TRACKER'}
         </span>

@@ -12,7 +12,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: 'Supply Chain Command | Dunder Mifflin',
   description:
-    'Real-time shipment tracker for Dunder Mifflin paper logistics: live status, delays, carbon footprint, and recycled fiber visibility.',
+    'Limitless Paper in a Paperless World — Real-time shipment tracker, demand predictor, carbon footprint, and recycled fiber visibility for Dunder Mifflin paper logistics.',
   icons: {
     icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
   },

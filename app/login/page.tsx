@@ -61,9 +61,14 @@ export default function LoginPage() {
               SYSTEM ONLINE {'•'} 8 ACTIVE CORRIDORS
             </span>
           </div>
-          <h1 className="text-sm font-semibold tracking-wide">
-            DUNDER MIFFLIN <span className="text-muted-foreground">{'//'}</span> SUPPLY CHAIN COMMAND
-          </h1>
+          <div className="flex flex-col gap-0.5 leading-tight">
+            <h1 className="text-sm font-semibold tracking-wide">
+              DUNDER MIFFLIN <span className="text-muted-foreground">{'//'}</span> SUPPLY CHAIN COMMAND
+            </h1>
+            <p className="text-[11px] font-normal tracking-normal text-muted-foreground">
+              Limitless Paper in a Paperless World
+            </p>
+          </div>
         </header>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4 px-5 py-5" noValidate>
