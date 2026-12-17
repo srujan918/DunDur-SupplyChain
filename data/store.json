@@ -1,0 +1,396 @@
+{
+  "schemaVersion": 1,
+  "simulationActive": true,
+  "lastTickAt": "2026-12-17T08:11:12.065Z",
+  "shipments": [
+    {
+      "id": "SHP-1001",
+      "paperSku": "DM-75GSM-A4",
+      "reams": 1800,
+      "originWarehouseId": "WH-BLR",
+      "destinationBranchId": "BR-CHN",
+      "supplierId": "SUP-TNPL",
+      "carrier": "Delhivery Freight",
+      "priority": "EXPEDITED",
+      "distanceKm": 319,
+      "status": "DELAYED",
+      "progress": 100,
+      "checkpoint": "Chennai Branch Receiving",
+      "etaIso": "2026-12-17T10:45:11.847Z",
+      "dispatchedAt": "2026-12-17T04:14:40.611Z",
+      "updatedAt": "2026-12-17T07:45:11.847Z",
+      "co2Kg": 138.7,
+      "recycledPct": 65,
+      "currentLng": 80.2707,
+      "currentLat": 13.0827,
+      "bearing": 70.5,
+      "speedKmh": 20
+    },
+    {
+      "id": "SHP-1002",
+      "paperSku": "DM-RCY-A4",
+      "reams": 1200,
+      "originWarehouseId": "WH-BLR",
+      "destinationBranchId": "BR-HYD",
+      "supplierId": "SUP-GVR",
+      "carrier": "Rivigo Linehaul",
+      "priority": "STANDARD",
+      "distanceKm": 512,
+      "status": "DELIVERED",
+      "progress": 100,
+      "checkpoint": "Hyderabad Branch Dock",
+      "etaIso": "2026-12-17T07:45:10.651Z",
+      "dispatchedAt": "2026-12-17T04:39:40.611Z",
+      "updatedAt": "2026-12-17T07:45:10.651Z",
+      "co2Kg": 148.4,
+      "recycledPct": 100,
+      "currentLng": 78.4867,
+      "currentLat": 17.385,
+      "bearing": 27.8,
+      "speedKmh": 0
+    },
+    {
+      "id": "SHP-1003",
+      "paperSku": "DM-80GSM-A4",
+      "reams": 650,
+      "originWarehouseId": "WH-BLR",
+      "destinationBranchId": "BR-MYS",
+      "supplierId": "SUP-WCP",
+      "carrier": "Blue Dart Surface",
+      "priority": "STANDARD",
+      "distanceKm": 129,
+      "status": "DELIVERED",
+      "progress": 100,
+      "checkpoint": "Mysuru Branch Receiving",
+      "etaIso": "2026-12-17T07:09:40.611Z",
+      "dispatchedAt": "2026-12-17T03:44:40.611Z",
+      "updatedAt": "2026-12-17T07:09:40.611Z",
+      "co2Kg": 20.2,
+      "recycledPct": 25,
+      "currentLng": 76.6394,
+      "currentLat": 12.2958,
+      "bearing": 227.9,
+      "speedKmh": 0
+    },
+    {
+      "id": "SHP-1004",
+      "paperSku": "DM-120GSM-A3",
+      "reams": 480,
+      "originWarehouseId": "WH-BLR",
+      "destinationBranchId": "BR-HBL",
+      "supplierId": "SUP-BILT",
+      "carrier": "TCI Express",
+      "priority": "CRITICAL",
+      "distanceKm": 387,
+      "status": "DELAYED",
+      "progress": 48,
+      "checkpoint": "Chitradurga Wind Corridor (NH-48 Diversion)",
+      "etaIso": "2026-12-17T19:53:30.792Z",
+      "dispatchedAt": "2026-12-17T00:44:40.611Z",
+      "updatedAt": "2026-12-17T07:16:40.611Z",
+      "co2Kg": 44.9,
+      "recycledPct": 20,
+      "currentLng": 76.43275,
+      "currentLat": 14.18124,
+      "bearing": 322.5,
+      "speedKmh": 22
+    },
+    {
+      "id": "SHP-1005",
+      "paperSku": "DM-75GSM-A4",
+      "reams": 2400,
+      "originWarehouseId": "WH-CHN",
+      "destinationBranchId": "BR-COK",
+      "supplierId": "SUP-TNPL",
+      "carrier": "Delhivery Freight",
+      "priority": "EXPEDITED",
+      "distanceKm": 613,
+      "status": "DELAYED",
+      "progress": 61,
+      "checkpoint": "Walayar / Palakkad Checkpost (Permit Hold)",
+      "etaIso": "2026-12-17T22:41:53.211Z",
+      "dispatchedAt": "2026-12-16T22:24:40.611Z",
+      "updatedAt": "2026-12-17T07:00:40.611Z",
+      "co2Kg": 355.3,
+      "recycledPct": 65,
+      "currentLng": 77.55576,
+      "currentLat": 11.34319,
+      "bearing": 241.1,
+      "speedKmh": 18
+    },
+    {
+      "id": "SHP-1006",
+      "paperSku": "DM-90GSM-LGL",
+      "reams": 900,
+      "originWarehouseId": "WH-MUM",
+      "destinationBranchId": "BR-PUN",
+      "supplierId": "SUP-BILT",
+      "carrier": "Blue Dart Surface",
+      "priority": "CRITICAL",
+      "distanceKm": 126,
+      "status": "MISSING",
+      "progress": 58,
+      "checkpoint": "Khandala / Lonavala Ghat (GPS Signal Lost)",
+      "etaIso": "2026-12-17T08:25:23.072Z",
+      "dispatchedAt": "2026-12-16T18:44:40.611Z",
+      "updatedAt": "2026-12-17T04:59:40.611Z",
+      "co2Kg": 27.4,
+      "recycledPct": 20,
+      "currentLng": 73.46449,
+      "currentLat": 18.75194,
+      "bearing": 94.1,
+      "speedKmh": 0
+    },
+    {
+      "id": "SHP-1007",
+      "paperSku": "DM-RCY-A4",
+      "reams": 1500,
+      "originWarehouseId": "WH-BLR",
+      "destinationBranchId": "BR-WFD",
+      "supplierId": "SUP-GVR",
+      "carrier": "Rivigo Linehaul",
+      "priority": "STANDARD",
+      "distanceKm": 18,
+      "status": "DELAYED",
+      "progress": 100,
+      "checkpoint": "Whitefield ITPL Branch",
+      "etaIso": "2026-12-17T10:54:26.361Z",
+      "dispatchedAt": "2026-12-17T07:34:40.611Z",
+      "updatedAt": "2026-12-17T07:54:26.361Z",
+      "co2Kg": 6.5,
+      "recycledPct": 100,
+      "currentLng": 77.7499,
+      "currentLat": 12.9698,
+      "bearing": 117.8,
+      "speedKmh": 20
+    },
+    {
+      "id": "SHP-1008",
+      "paperSku": "DM-80GSM-A4",
+      "reams": 1100,
+      "originWarehouseId": "WH-CHN",
+      "destinationBranchId": "BR-CHN",
+      "supplierId": "SUP-TNPL",
+      "carrier": "TCI Express",
+      "priority": "STANDARD",
+      "distanceKm": 36,
+      "status": "DELIVERED",
+      "progress": 100,
+      "checkpoint": "Chennai Branch Receiving",
+      "etaIso": "2026-12-17T07:22:40.611Z",
+      "dispatchedAt": "2026-12-17T05:14:40.611Z",
+      "updatedAt": "2026-12-17T07:22:40.611Z",
+      "co2Kg": 9.6,
+      "recycledPct": 65,
+      "currentLng": 80.2707,
+      "currentLat": 13.0827,
+      "bearing": 32.7,
+      "speedKmh": 0
+    }
+  ],
+  "events": [
+    {
+      "id": "EV-mxr9k249-29",
+      "ts": "2026-12-17T07:54:26.361Z",
+      "shipmentId": "SHP-1007",
+      "type": "DELAY",
+      "message": "Status changed DELIVERED to DELAYED by operator"
+    },
+    {
+      "id": "EV-mxr9a6y6-28",
+      "ts": "2026-12-17T07:46:46.062Z",
+      "shipmentId": "SHP-1007",
+      "type": "DELIVERED",
+      "message": "Delivered to Whitefield branch. 1,500 reams received"
+    },
+    {
+      "id": "EV-mxr989yl-27",
+      "ts": "2026-12-17T07:45:16.653Z",
+      "shipmentId": "SHP-1007",
+      "type": "CHECKPOINT",
+      "message": "Passed KR Puram Cable Bridge at 73% (62 km/h)"
+    },
+    {
+      "id": "EV-mxr98693-26",
+      "ts": "2026-12-17T07:45:11.847Z",
+      "shipmentId": "SHP-1001",
+      "type": "DELAY",
+      "message": "Status changed DELIVERED to DELAYED by operator"
+    },
+    {
+      "id": "EV-mxr985bv-25",
+      "ts": "2026-12-17T07:45:10.651Z",
+      "shipmentId": "SHP-1002",
+      "type": "DELIVERED",
+      "message": "Delivered to Hyderabad branch. 1,200 reams received"
+    },
+    {
+      "id": "EV-mxr980p8-24",
+      "ts": "2026-12-17T07:45:04.652Z",
+      "shipmentId": "SHP-1001",
+      "type": "DELIVERED",
+      "message": "Delivered to Chennai branch. 1,800 reams received"
+    },
+    {
+      "id": "EV-mxr97ydv-23",
+      "ts": "2026-12-17T07:45:01.651Z",
+      "shipmentId": "SHP-1002",
+      "type": "CHECKPOINT",
+      "message": "Passed Jadcherla Logistics Park at 80% (64 km/h)"
+    },
+    {
+      "id": "EV-mxr97w2k-22",
+      "ts": "2026-12-17T07:44:58.652Z",
+      "shipmentId": "SHP-1007",
+      "type": "CHECKPOINT",
+      "message": "Passed Domlur / Indiranagar Ring at 35% (62 km/h)"
+    },
+    {
+      "id": "EV-mxr97tr9-21",
+      "ts": "2026-12-17T07:44:55.653Z",
+      "shipmentId": "SHP-1002",
+      "type": "CHECKPOINT",
+      "message": "Passed Kurnool Tungabhadra Crossing at 66% (64 km/h)"
+    },
+    {
+      "id": "EV-mxr97tr9-20",
+      "ts": "2026-12-17T07:44:55.653Z",
+      "shipmentId": "SHP-1001",
+      "type": "CHECKPOINT",
+      "message": "Passed Sriperumbudur Freight Gate at 86% (72 km/h)"
+    },
+    {
+      "id": "EV-mxr97mtb-19",
+      "ts": "2026-12-17T07:44:46.655Z",
+      "shipmentId": "SHP-1002",
+      "type": "CHECKPOINT",
+      "message": "Passed Anantapur Highway Hub at 46% (64 km/h)"
+    },
+    {
+      "id": "EV-mxr97ki7-18",
+      "ts": "2026-12-17T07:44:43.663Z",
+      "shipmentId": "SHP-1007",
+      "type": "PICKUP",
+      "message": "Picked up by Rivigo Linehaul at Bengaluru DC (5%)"
+    },
+    {
+      "id": "EV-mxr97ki7-17",
+      "ts": "2026-12-17T07:44:43.663Z",
+      "shipmentId": "SHP-1001",
+      "type": "CHECKPOINT",
+      "message": "Passed Vellore Regional Cross-Dock at 62% (72 km/h)"
+    },
+    {
+      "id": "EV-mxr97i5f-16",
+      "ts": "2026-12-17T07:44:40.611Z",
+      "shipmentId": null,
+      "type": "SYSTEM",
+      "message": "Indian corridor telemetry feed connected (8 loads)"
+    },
+    {
+      "id": "EV-mxr94xk3-2",
+      "ts": "2026-12-17T07:42:40.611Z",
+      "shipmentId": "SHP-1001",
+      "type": "CHECKPOINT",
+      "message": "Passed Krishnagiri NH-48 Interchange at 54% (72 km/h)"
+    },
+    {
+      "id": "EV-mxr92cyr-4",
+      "ts": "2026-12-17T07:40:40.611Z",
+      "shipmentId": "SHP-1002",
+      "type": "CHECKPOINT",
+      "message": "Passed Devanahalli NH-44 Toll at 32% (64 km/h)"
+    },
+    {
+      "id": "EV-mxr8un6r-13",
+      "ts": "2026-12-17T07:34:40.611Z",
+      "shipmentId": "SHP-1007",
+      "type": "DISPATCHED",
+      "message": "1,500 reams DM-RCY-A4 dispatched from Bengaluru DC to Whitefield"
+    },
+    {
+      "id": "EV-mxr8f7mr-15",
+      "ts": "2026-12-17T07:22:40.611Z",
+      "shipmentId": "SHP-1008",
+      "type": "DELIVERED",
+      "message": "Signed POD received at Chennai branch"
+    },
+    {
+      "id": "EV-mxr87hur-8",
+      "ts": "2026-12-17T07:16:40.611Z",
+      "shipmentId": "SHP-1004",
+      "type": "DELAY",
+      "message": "Carrier TCI Express reported delay near Chitradurga Wind Corridor (NH-48 Diversion)"
+    },
+    {
+      "id": "EV-mxr7yhs3-6",
+      "ts": "2026-12-17T07:09:40.611Z",
+      "shipmentId": "SHP-1003",
+      "type": "DELIVERED",
+      "message": "Signed POD received at Mysuru branch"
+    },
+    {
+      "id": "EV-mxr7mx43-10",
+      "ts": "2026-12-17T07:00:40.611Z",
+      "shipmentId": "SHP-1005",
+      "type": "DELAY",
+      "message": "Carrier Delhivery Freight reported delay near Walayar / Palakkad Checkpost (Permit Hold)"
+    },
+    {
+      "id": "EV-mxr3ulpf-14",
+      "ts": "2026-12-17T05:14:40.611Z",
+      "shipmentId": "SHP-1008",
+      "type": "DISPATCHED",
+      "message": "1,100 reams DM-80GSM-A4 dispatched from Chennai Depot to Chennai"
+    },
+    {
+      "id": "EV-mxr3bb9f-12",
+      "ts": "2026-12-17T04:59:40.611Z",
+      "shipmentId": "SHP-1006",
+      "type": "MISSING",
+      "message": "No telemetry ping since Khandala / Lonavala Ghat (GPS Signal Lost). Flagged missing"
+    },
+    {
+      "id": "EV-mxr2llc3-3",
+      "ts": "2026-12-17T04:39:40.611Z",
+      "shipmentId": "SHP-1002",
+      "type": "DISPATCHED",
+      "message": "1,200 reams DM-RCY-A4 dispatched from Bengaluru DC to Hyderabad"
+    },
+    {
+      "id": "EV-mxr1pfxf-1",
+      "ts": "2026-12-17T04:14:40.611Z",
+      "shipmentId": "SHP-1001",
+      "type": "DISPATCHED",
+      "message": "1,800 reams DM-75GSM-A4 dispatched from Bengaluru DC to Chennai"
+    },
+    {
+      "id": "EV-mxr0mv1f-5",
+      "ts": "2026-12-17T03:44:40.611Z",
+      "shipmentId": "SHP-1003",
+      "type": "DISPATCHED",
+      "message": "650 reams DM-80GSM-A4 dispatched from Bengaluru DC to Mysuru"
+    },
+    {
+      "id": "EV-mxqu7dpf-7",
+      "ts": "2026-12-17T00:44:40.611Z",
+      "shipmentId": "SHP-1004",
+      "type": "DISPATCHED",
+      "message": "480 reams DM-120GSM-A3 dispatched from Bengaluru DC to Hubballi"
+    },
+    {
+      "id": "EV-mxqp7c83-9",
+      "ts": "2026-12-16T22:24:40.611Z",
+      "shipmentId": "SHP-1005",
+      "type": "DISPATCHED",
+      "message": "2,400 reams DM-75GSM-A4 dispatched from Chennai Depot to Kochi"
+    },
+    {
+      "id": "EV-mxqhcf1f-11",
+      "ts": "2026-12-16T18:44:40.611Z",
+      "shipmentId": "SHP-1006",
+      "type": "DISPATCHED",
+      "message": "900 reams DM-90GSM-LGL dispatched from Mumbai DC to Pune"
+    }
+  ]
+}
