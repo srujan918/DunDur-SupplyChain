@@ -11,7 +11,7 @@ export function StatusBar({ lastTick, shown, total, unit }: StatusBarProps) {
   return (
     <footer className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-border px-4 py-1.5 font-sans text-[11px] text-muted-foreground tabular-nums lg:px-6">
       <div className="flex flex-wrap items-center gap-x-4">
-        <span className="font-medium">SCC v0.2.0 (CP-02)</span>
+        <span className="font-medium">SCC v0.2.0</span>
         <span className="tabular-nums">
           {shown} of {total} {unit}
         </span>

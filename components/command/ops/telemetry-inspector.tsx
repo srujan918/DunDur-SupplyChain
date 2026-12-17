@@ -295,7 +295,7 @@ export function TelemetryInspector({
       <div className="flex flex-wrap items-stretch gap-2 border-t border-hairline px-4 py-3">
         <RowActionsMenu
           shipment={s}
-          disabled={!canUpdateStatus}
+          disabled={s.status === 'DELIVERED' || !canUpdateStatus}
           onUpdateStatus={onUpdateStatus}
           onFlagMissing={onFlagMissing}
           triggerLabel="Update Status"
@@ -306,10 +306,9 @@ export function TelemetryInspector({
           type="button"
           disabled={s.status === 'DELIVERED' || !canUpdateStatus}
           onClick={() => onReroute(s.id)}
-          className="inline-flex h-8 flex-1 items-center justify-center gap-2 rounded-sm border border-border px-3 text-xs font-medium whitespace-nowrap transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-40"
+          className="inline-flex h-8 flex-1 items-center justify-center rounded-sm border border-border px-3 text-xs font-medium whitespace-nowrap transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-40"
         >
           Reroute / Intervene
-          <span className="rounded-[2px] bg-surface px-1 font-sans text-[9px] font-medium text-muted-foreground tabular-nums">CP2-4</span>
         </button>
         <HoldButton
           label="Flag Missing"
@@ -324,7 +323,7 @@ export function TelemetryInspector({
 
       {reroutePendingId === s.id && (
         <div role="status" className="flex items-center justify-between gap-3 border-t border-signal/30 bg-signal/[0.06] px-4 py-2">
-          <span className="text-[11px] text-signal-hover">Reroute request logged. Routing engine ships in CP2-4.</span>
+          <span className="text-[11px] text-signal-hover">Reroute request logged for dispatch review.</span>
           <button
             type="button"
             onClick={onDismissReroute}

@@ -543,13 +543,10 @@ export function updateShipmentStatus(
     return { ok: false, errors: [`Shipment ${id} not found.`] }
   }
 
-  if (
-    target.status === 'DELIVERED' &&
-    (input.status === 'DISPATCHED' || input.status === 'IN_TRANSIT')
-  ) {
+  if (target.status === 'DELIVERED' && input.status !== 'DELIVERED') {
     return {
       ok: false,
-      errors: ['Cannot revert a DELIVERED shipment to an active transit state.'],
+      errors: ['Delivered shipments cannot be reverted to an active status.'],
     }
   }
 

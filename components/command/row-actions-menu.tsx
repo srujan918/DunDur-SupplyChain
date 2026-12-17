@@ -96,13 +96,14 @@ export function RowActionsMenu({
 
   const options = SHIPMENT_STATUSES.filter((s) => s !== shipment.status && s !== 'MISSING')
   const openUp = placement?.origin.startsWith('bottom')
+  const isDisabled = disabled || shipment.status === 'DELIVERED'
 
   return (
     <>
       <button
         ref={triggerRef}
         type="button"
-        disabled={disabled}
+        disabled={isDisabled}
         onClick={toggle}
         aria-haspopup="dialog"
         aria-expanded={open}

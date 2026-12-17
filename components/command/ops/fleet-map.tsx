@@ -831,8 +831,8 @@ export function FleetMap({
 
     const destLabel = new maplibregl.Marker({
       element: labelEl,
-      anchor: 'bottom',
-      offset: [0, -10],
+      anchor: 'top',
+      offset: [0, 12],
       pitchAlignment: 'viewport',
       rotationAlignment: 'viewport',
     })
@@ -1105,7 +1105,7 @@ export function FleetMap({
           <div className="flex items-center justify-between border-b border-hairline px-3 py-2">
             <span className="text-[10px] font-medium tracking-[0.04em] text-foreground uppercase">
               Fleet Overview <span className="text-signal">{'•'}</span>{' '}
-              <span className="font-sans font-semibold tabular-nums">{enRoute.length}</span> En Route
+              <span className="font-sans font-semibold tabular-nums">{active.length}</span> Active
             </span>
           </div>
           <div className="flex items-baseline justify-between border-b border-hairline px-3 py-2">
