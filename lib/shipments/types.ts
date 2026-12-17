@@ -70,12 +70,68 @@ export interface ShipmentEvent {
   message: string
 }
 
+export interface InventoryItem {
+  id: string
+  hubId: string
+  hubName: string
+  sku: string
+  productName: string
+  isRecycled: boolean
+  onHandReams: number
+  maxCapacityReams: number
+  reorderLeadTimeDays: number
+  defaultSupplierId: string
+  supplierName: string
+  unitCostInr: number
+  updatedAt: string
+}
+
+export interface DemandDay {
+  date: string
+  hubId: string
+  sku: string
+  consumedReams: number
+}
+
+export type RestockOrderStatus = 'PENDING' | 'APPROVED' | 'DISMISSED'
+
+export interface RestockOrder {
+  id: string
+  orderNumber: string
+  inventoryItemId: string
+  hubId: string
+  hubName: string
+  sourceHubId: string
+  sourceHubName: string
+  sku: string
+  productName: string
+  supplierId: string
+  supplierName: string
+  recommendedReams: number
+  approvedReams: number
+  status: RestockOrderStatus
+  reason: string
+  linkedShipmentId?: string
+  createdAt: string
+  resolvedAt?: string
+}
+
+export interface SimulationState {
+  simulatedDayOffset: number
+  demandSurgePercent: number
+  lastSimulatedAt?: string
+}
+
 export interface StoreState {
   schemaVersion: 1
   simulationActive: boolean
   lastTickAt: string
   shipments: Shipment[]
   events: ShipmentEvent[]
+  inventory?: InventoryItem[]
+  demandHistory?: DemandDay[]
+  restockOrders?: RestockOrder[]
+  simulation?: SimulationState
 }
 
 export interface DispatchInput {

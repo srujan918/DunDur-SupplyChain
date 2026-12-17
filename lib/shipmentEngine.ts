@@ -1,4 +1,10 @@
 import {
+  createInitialDemandHistory,
+  createInitialInventory,
+  createInitialRestockOrders,
+  createInitialSimulationState,
+} from '@/lib/inventorySeed'
+import {
   getCheckpointForProgress,
   getRouteDistanceKm,
   interpolateRoutePosition,
@@ -354,6 +360,10 @@ export function createInitialState(nowMs: number = Date.now()): StoreState {
     lastTickAt: new Date(nowMs).toISOString(),
     shipments,
     events,
+    inventory: createInitialInventory(),
+    demandHistory: createInitialDemandHistory(),
+    restockOrders: createInitialRestockOrders(),
+    simulation: createInitialSimulationState(),
   }
 }
 
