@@ -123,7 +123,6 @@ export function CommandDashboard({ initialSession }: CommandDashboardProps) {
       <HeaderBar
         live={cmd.live}
         loading={cmd.loading}
-        activeTab={tab}
         session={session}
         permissions={permissions}
         onToggleLive={cmd.toggleLive}

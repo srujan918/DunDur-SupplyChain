@@ -2,14 +2,12 @@
 
 import { type OperatorSession, type RolePermissions, clearSession } from '@/lib/auth/session'
 import { cn } from '@/lib/utils'
-import type { WorkspaceTab } from './filter-bar'
 import { HoldButton } from './hold-button'
 import { StatusDot } from './status-dot'
 
 interface HeaderBarProps {
   live: boolean
   loading: boolean
-  activeTab?: WorkspaceTab
   session: OperatorSession
   permissions: RolePermissions
   onToggleLive: () => void
@@ -21,7 +19,6 @@ interface HeaderBarProps {
 export function HeaderBar({
   live,
   loading,
-  activeTab = 'matrix',
   session,
   permissions,
   onToggleLive,
@@ -41,9 +38,6 @@ export function HeaderBar({
             Limitless Paper in a Paperless World
           </p>
         </div>
-        <span className="rounded-sm border border-border bg-surface px-1.5 py-0.5 font-sans text-[11px] font-medium tracking-[0.04em] text-muted-foreground tabular-nums">
-          {activeTab === 'inventory' ? 'CP-02: INVENTORY PREDICTOR' : 'CP-01: SHIPMENT TRACKER'}
-        </span>
         <span
           className={cn(
             'inline-flex items-center gap-1.5 font-sans text-[11px] font-medium tracking-[0.04em]',
