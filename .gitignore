@@ -29,3 +29,8 @@ next-env.d.ts
 # OS artifacts
 .DS_Store
 Thumbs.db
+
+# backups & local LLM model weights
+*.bak
+*.gguf
+*.safetensors

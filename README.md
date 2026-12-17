@@ -112,6 +112,46 @@ npx tsc --noEmit
 
 ---
 
+## Checkpoint 2 — Inventory Predictor & Local AI Brief
+
+Checkpoint 2 (`checkpoint-2`) extends Checkpoint 1 directly on top of `data/store.json`, `lib/serverStore.ts`, and `lib/shipmentEngine.ts`—adding backward-compatible hub-and-branch paper inventory balances (`inventory`), 30-day demand history (`demandHistory`), restock order workflows (`restockOrders`), and scenario simulation (`simulation`).
+
+### Deterministic Statistical Forecast Engine (`lib/inventoryEngine.ts`)
+
+All stockout forecasts and reorder calculations are deterministic statistical formulas (not trained ML):
+
+- **Daily Burn (`μ`) & Volatility (`σ`)**: Computes mean daily consumption (`muDaily`) and standard deviation volatility (`sigmaDaily`) from each hub × SKU's 30-day `demandHistory` window, scaled dynamically by any active `demandSurgePercent` scenario.
+- **Safety Stock & Reorder Point (`ROP`)**: Targets a `95%` service level (`Z = 1.65`) via `safetyStock = round(1.65 * σ * sqrt(leadTimeDays))` and `ROP = round(μ * leadTimeDays + safetyStock)`.
+- **14-Day Projection & Health Tiers**: Simulates 14-day stock burn (`projectedReams`) alongside a restocked trajectory arriving after `reorderLeadTimeDays` (`withRestockReams`), classifying items as **Critical** (`effectiveStock <= ROP`), **At Risk** (`<= 1.4 * ROP`, `< 7` days cover, or impacted by a disrupted shipment), or **Healthy**.
+- **Live CP-1 Shipment Bridge**: Active `DISPATCHED` and `IN_TRANSIT` loads count toward `incomingHealthyReams`; `DELAYED` and `MISSING` loads are excluded from reliable inbound stock and surfaced as supply disruptions; shipments transitioning into `DELIVERED` credit destination `onHandReams` once on transition in `lib/shipmentEngine.ts`.
+
+### Checkpoint 2 REST APIs
+
+- `GET /api/inventory` — Returns live deterministic KPIs, hub × SKU forecast curves, pending restock recommendations, and recent orders.
+- `POST /api/inventory/restock` — Validates (`1..5000` reams, HTTP `400` on invalid bounds) and approves (`APPROVE`, creating a real persisted CP-1 shipment via `createShipment`) or dismisses (`DISMISS`) restock recommendations.
+- `POST /api/inventory/simulate` — Applies demand surge scenarios (`SET_SURGE` `0%` / `+25%` / `+50%`), advances simulated consumption (`ADVANCE_DAY`), or restores Day 0 forecast baseline (`RESET_SIM`).
+- `GET` / `POST /api/inventory/brief` — Probes local LLM availability and synthesizes an on-demand operational dispatch brief (`headline`, 3 `priorities`, `sustainabilityNote`) from deterministic forecast JSON, with automatic instant `rule-fallback` when port `8000` is offline.
+
+### UI & Control-Room Updates
+
+- **`Inventory Predictor` Tab**: Displays a 4-cell predictor KPI strip, `Demand Surge` (`0%`, `+25%`, `+50%`), `+1 Day`, and `Reset Forecast` controls, filterable Hub × Product forecast table, interactive 14-day inline SVG projection chart, Dispatch Brief card, and Restock Recommendations Queue with one-click **Approve & Dispatch** (`Track on Map` link).
+- **CP-1 -> CP-2 Telemetry Bridge**: `DELAYED` and `MISSING` shipments in the Telemetry Inspector display a live `Stock Impact` callout linking directly into that SKU's forecast in `Inventory Predictor`.
+- **Plain-English Supply Labels (`lib/labels.ts`)**: Normalizes raw codes across UI views into `#10X` shipment numbers, plain product names (`Recycled A4 Paper`, `Heavy A3 Paper`, etc.), hub labels, and humanized ledger messages while keeping raw codes intact in `data/store.json`.
+- **Scoped Chrome & Readouts**: Shared 4-card shipment KPI strip (`Active Shipments`, `Delayed / Missing`, `On-Time Rate`, `Freight Footprint`) renders exclusively inside `Event Ledger`; shipment status filters and top-right search hide automatically on `Inventory Predictor`; header module badge switches dynamically to `CP-02: INVENTORY PREDICTOR`; footer displays `SCC v0.2.0 (CP-02)`.
+
+### Optional Local AI Dispatch Brief (`E:\LLM`, Offline-First)
+
+Zero cloud API keys are required. Model weights live strictly outside this repository in `E:\LLM\models\`, and `POST /api/inventory/brief` automatically returns deterministic `rule-fallback` output whenever `127.0.0.1:8000` is unavailable.
+
+- Optional environment overrides: `LOCAL_LLM_BASE_URL` (default `http://127.0.0.1:8000/v1`) and `LOCAL_LLM_MODEL` (default `qwen2.5-3b-instruct`).
+- Launch the local `llama_cpp.server` backend before clicking **Generate AI Brief**:
+
+```powershell
+E:\LLM\venv\Scripts\python.exe -m llama_cpp.server --model "E:\LLM\models\qwen2.5-3b-instruct-q4_k_m.gguf" --model_alias qwen2.5-3b-instruct --host 127.0.0.1 --port 8000 --n_gpu_layers -1 --n_ctx 4096 --chat_format chatml
+```
+
+---
+
 ## Roadmap (Checkpoints 2–4)
 
 The current schema already reserves `supplierId`, `originWarehouseId`, and `estimatedCo2Kg` hooks alongside the `Reroute / Intervene` slot to support:
