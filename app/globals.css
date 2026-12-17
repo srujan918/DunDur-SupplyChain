@@ -142,9 +142,27 @@ samp,
   animation: skeleton-shimmer 1.4s ease-in-out infinite;
 }
 
+@keyframes float-sheet {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--sheet-tilt, 0deg));
+  }
+  50% {
+    transform: translate3d(var(--sheet-dx, 6px), var(--sheet-dy, -10px), 0)
+      rotate(calc(var(--sheet-tilt, 0deg) + var(--sheet-sway, 3deg)));
+  }
+}
+
+.animate-float-sheet {
+  animation-name: float-sheet;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-live-pulse,
-  .animate-skeleton {
+  .animate-skeleton,
+  .animate-float-sheet {
     animation: none;
   }
 }
